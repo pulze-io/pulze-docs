@@ -1,6 +1,6 @@
 ---
 name: pulze
-description: Pulze documentation for RenderFlow, Scene Manager, Project Dream and LayerWise. Use when answering questions about Pulze products, render farm management, setting up a render farm, job submission, render nodes, the RenderFlow API, SDKs and MCP server, scene organization in 3ds Max, AI tools for visualization, or building and updating layered Photoshop files from render elements.
+description: Pulze documentation for RenderFlow, Scene Manager, Project Dream and LayerWise. Use when answering questions about Pulze products, render farm management, setting up a render farm, job submission, render nodes, the RenderFlow API, SDKs and MCP server, scene organization in 3ds Max, Project Dream's AI image, video, upscale, 3D and audio generation (modes, models, credits, Flow Graph, Canvas, 3D-app and Photoshop plugins, Claude connector), or building and updating layered Photoshop files from render elements.
 metadata:
   author: pulze
   version: "1.0"
@@ -97,11 +97,58 @@ A 3ds Max plugin for organizing scenes into setups, each with its own cameras, l
 - Changelog: /scene-manager/changelog
 
 ### Project Dream
-An AI toolset for visualization: image generation from the 3D viewport, upscaling, character enhancement, image editing with prompts, and image-to-video, from inside 3D applications and Photoshop. For more information and to try it out, go to https://dream.pulze.io.
+An AI studio for architectural visualization and 3D work. It brings the leading image, video, 3D and audio models (Pulze's own, plus Nano Banana, Seedream, Kling, Veo, Magnific, Topaz and others) into one app. Users pick a **mode** on the left rail, choose a **model** (every mode has a default), add inputs, and press **Dream** (Ctrl + Enter). That creates a **job**, which lands in a **project** (the **Playground** by default) and costs **credits**. Pulze's own models are free with a license. Available as a web app (dream.pulze.io, also on phones), a Windows desktop app with 3D-app plugins, a Photoshop plugin, and a Claude connector.
 
-- Overview: /project-dream/index
-- Models (100+ AI models, for images, video, 3D, audio and music): /project-dream/models
+#### Overview
+- Introduction: /project-dream/index
+- How it works (modes, models, jobs, projects, credits, chaining): /project-dream/how-it-works
+
+#### Getting Started
+- Installation (web vs desktop, installer, supported app versions, accounts): /project-dream/getting-started/installation
+- The interface (header, mode rail, composer, Dream dock, feed, Home, phones): /project-dream/getting-started/interface
+- Quick start (viewport → Edit Image → upscale): /project-dream/getting-started/quick-start
+
+#### Modes
+- Text to Image & Image to Image (prompt or viewport → new image; Creativity/Resemblance presets, Reference mood, Magic salt): /project-dream/modes/text-and-image-to-image
+- Edit Image (change an image with instructions; up to 6 inputs, mask "only change this region", Draw and annotate): /project-dream/modes/edit-image
+- Creative Upscaler (ClearVision, Magnific Creative, Magnific Precision v2, Clarity AI; "precision upscale" is Magnific Precision): /project-dream/modes/creative-upscaler
+- Character Enhancer (realistic people; auto-detected characters, selection editor, presets): /project-dream/modes/character-enhancer
+- Video (Animate Image with text/image/first & last/reference modes, Video Upscale, Edit Video): /project-dream/modes/video
+- 3D & Audio (Image to 3D Model, Audio Generation for sound effects, Music Generation): /project-dream/modes/3d-and-audio
+
+#### Results
+- Working with results (feed, job card, failed jobs, result actions, viewer, artifacts): /project-dream/results/results
+- Prompts (instruction vs descriptive style, Enhance prompt, Describe input image, prompt review): /project-dream/results/prompts
+- Projects (Playground, Latest, folders, team projects): /project-dream/results/projects
+- Showcase (public and team galleries): /project-dream/results/showcase
+
+#### Workflows
+- Flow Graph (node-based pipelines; node list, running, shortcuts): /project-dream/workflows/flow-graph
+- Canvas (image board, generate from a selected image, live team collaboration): /project-dream/workflows/canvas
+
+#### Integrations
+- 3D app plugins (fetch the Viewport or VFB under Connections → Plugin connections; 3ds Max, Maya, Revit, Rhino, SketchUp, Cinema 4D, Blender): /project-dream/integrations/plugins
+- Photoshop (selection in, result placed back as a layer or smart object): /project-dream/integrations/photoshop
+- Claude connector (https://dream-mcp.pulze.io; existing users only, jobs land in the Playground, personal credits): /project-dream/integrations/claude-connector
+
+#### Account
+- Credits & licenses (pricing basis, what's free, refunds, 7-day / 250-credit trial, Pro license seats): /project-dream/account/credits-and-licenses
+- Teams (team credits and licenses, sharing projects, canvases, graphs, showcase): /project-dream/account/teams
+- Settings (language, privacy / hide 3rd-party models, MCP, app options): /project-dream/account/settings
+
+#### Troubleshooting & Reference
+- Plugin not installed (re-run the installer, or install the plugin manually per app): /project-dream/troubleshooting/plugin-not-installed
+- Models (every integrated model by category and creator): /project-dream/models
+- FAQ: /project-dream/faq
 - Changelog: /project-dream/changelog
+
+#### Key facts
+- Fetching from 3D apps and Photoshop needs the **desktop app** (Windows) plus the plugin. The web app can't do it.
+- Third-party models upload inputs to their makers. To keep only Pulze models, turn on **Settings → Privacy → Hide 3rd party models and services**.
+- Failed jobs: **Retry** is free, and **Refund** deletes the job and returns its credits.
+- Trial: Pulze-model results are watermarked (baked in; upgrading does not remove it from existing results), one job runs at a time, downloads and copying are locked, and results can't go to the public Showcase.
+- Flow Graph and Canvas need a screen at least 1024 px wide.
+- Credit prices change often, so point to the price shown on the Dream button and in the model picker rather than quoting numbers.
 
 ### LayerWise
 A free Photoshop plugin for render elements (Photoshop 2025 or newer, Windows or macOS, a free Pulze account). LayerWise builds an organized, masked PSD from a folder of render elements, with presets for V-Ray, Corona and FStorm and any engine through your own element names, and swaps new renders into the same PSD while keeping masks, smart filters, layer styles and retouching.
@@ -163,6 +210,13 @@ A free Photoshop plugin for render elements (Photoshop 2025 or newer, Windows or
 
 - **Try Project Dream**: Go to https://dream.pulze.io for more information and to get started.
 - **Choose an AI model**: All 100+ models for images, video, 3D, audio and music are listed at /project-dream/models.
+- **Turn a viewport into a photoreal image**: Use Edit Image with an instruction that says what must stay, e.g. "Make this a photorealistic render, keep the architecture exactly the same". Fetch the viewport with the desktop app, or paste or drop a screenshot. See /project-dream/getting-started/quick-start and /project-dream/modes/edit-image.
+- **Change only part of an image**: In Edit Image, paint a mask with a model tagged "Supports masking", or use Draw and annotate (works with every model) to show what goes where. See /project-dream/modes/edit-image.
+- **Upscale a render for delivery**: Use the Creative Upscaler. Magnific Precision v2 stays faithful to the original; Magnific Creative adds the most detail; lower Creativity if detail gets invented. See /project-dream/modes/creative-upscaler.
+- **Make a video from a still**: Animate Image in Image to video or First & Last frames mode. Priced per second; Draft (480p preview) then Finalize in 1080p saves credits. See /project-dream/modes/video.
+- **Automate a repeated chain**: Build a Flow Graph (e.g. Plugin input → Edit Image → Creative Upscale → Image to Video), choose the target project, and press Dream. See /project-dream/workflows/flow-graph.
+- **The Dream plugin is missing in a 3D app**: Close the app, re-run the Project Dream installer and tick the app; otherwise install the plugin manually. See /project-dream/troubleshooting/plugin-not-installed.
+- **Use Dream from Claude**: Add https://dream-mcp.pulze.io as a custom connector in Claude and sign in with an existing Pulze account. See /project-dream/integrations/claude-connector.
 
 ### LayerWise
 
