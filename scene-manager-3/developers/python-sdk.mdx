@@ -32,6 +32,19 @@ scene = sm.connect()   # http://127.0.0.1:45710
 
 `connect()` finds Scene Manager on this computer. Each request times out after 120 seconds; pass `timeout` to change that.
 
+### Several 3ds Max
+
+When Scene Manager is open in more than one 3ds Max, pass the process id of the one you want:
+
+```python
+for app in scene.health.get_health().hosts:
+    print(app.pid, app.app, app.file)
+
+max_scene = sm.connect(host=12345)
+```
+
+Every call then goes to that 3ds Max. A script running inside 3ds Max talks to its own without `host`. Elsewhere, `SCENEMANAGER_HOST` sets the default, and without it calls go to the 3ds Max used last.
+
 ## Finding a method
 
 Each endpoint in the [API reference](/scene-manager-3/api-reference/introduction) is a method. Methods are grouped by the first part of the path and named after the operation, in snake case:
@@ -81,7 +94,7 @@ answer = scene.scene.run_script(body={"language": "python", "code": "from pymxs 
 print(answer.value)
 ```
 
-`language` is `maxscript` (the default) or `python`. In Python, set a variable named `result` to return a value.
+`language` is `maxscript` (the default) or `python`. A `.py` file always runs as Python. In Python, set a variable named `result` to return a value.
 
 ## Errors
 

@@ -2,7 +2,7 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Scene Manager",
-    "version": "3.0.0",
+    "version": "3.0.2",
     "description": "Scene Manager's local API, on the computer it runs on. Every call needs a Scene Manager licence on this computer."
   },
   "components": {
@@ -23,13 +23,24 @@
           "connected": {
             "type": "boolean"
           },
+          "app": {
+            "type": "string",
+            "description": "The connected app, as RenderKit names it (`3dsmax`)"
+          },
+          "can": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "What the connected app can do beyond the shared operations (`view`, `quickRender`, `vantage`…): the panel offers only these"
+          },
           "licensed": {
             "type": "boolean",
             "description": "Whether Scene Manager may be used on this computer: without a licence every other call answers 402"
           },
           "pid": {
             "type": "number",
-            "description": "The connected app's process: Scene Manager works with one app at a time"
+            "description": "The process of the app this request is for (named, or the one last used)"
           },
           "person": {
             "type": "string",
@@ -63,9 +74,34 @@
             "type": "number",
             "description": "Counts the scenes read: a document written for another (PUT /document's X-Scene-Generation) is refused"
           },
+          "active": {
+            "type": "string",
+            "description": "The setup the scene was last switched to, whole (by the panel, a batch, a set, an agent): a set with no setup of its own renders on it"
+          },
           "helper": {
             "type": "string",
             "description": "The command an agent runs to wait for the next comment (this service's own executable): `<it> --for <name> --seconds <n>`"
+          },
+          "hosts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pid": {
+                  "type": "number"
+                },
+                "app": {
+                  "type": "string"
+                },
+                "file": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "app"
+              ]
+            },
+            "description": "Every connected app (several 3ds Max open): a request names one with the X-SceneManager-Host header or `hostPid` (its pid); naming none, it is for the one last used, which `pid` and the rest describe"
           }
         },
         "required": [
@@ -99,6 +135,14 @@
           },
           "imported": {
             "$ref": "#/components/schemas/ImportReport"
+          },
+          "importError": {
+            "type": "string",
+            "description": "Why the scene's 2.x setups could not be imported when it was read"
+          },
+          "legacy": {
+            "type": "boolean",
+            "description": "Whether the scene holds Scene Manager 2.x setups (POST /document/import brings them in)"
           },
           "generation": {
             "type": "number"
@@ -502,6 +546,75 @@
             "type": "boolean",
             "description": "Started by an agent (MCP)"
           },
+          "unsaved": {
+            "type": "boolean",
+            "description": "Rendered without saving any file (previews)"
+          },
+          "vantage": {
+            "type": "boolean",
+            "description": "Rendered by Chaos Vantage through V-Ray GPU's live link"
+          },
+          "files": {
+            "type": "object",
+            "properties": {
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "max",
+                  "vrscene"
+                ],
+                "description": "`max`: a 3ds Max file (a copy; the open scene keeps its own name); `vrscene`: a V-Ray scene (V-Ray the renderer)"
+              },
+              "folder": {
+                "type": "string",
+                "description": "The folder the files go to"
+              }
+            },
+            "required": [
+              "kind",
+              "folder"
+            ],
+            "description": "Not rendered: each setup applied, then the scene saved as a file in the folder"
+          },
+          "background": {
+            "type": "boolean",
+            "description": "Rendered in the background by a windowless 3ds Max (3dsmaxbatch) from a copy of the scene"
+          },
+          "preview": {
+            "type": "object",
+            "properties": {
+              "scale": {
+                "type": "number",
+                "minimum": 1,
+                "maximum": 100,
+                "description": "Percent of the setup's render size"
+              },
+              "minutes": {
+                "type": "number",
+                "minimum": 0.1,
+                "maximum": 10,
+                "description": "Time limit"
+              },
+              "noise": {
+                "type": "number",
+                "minimum": 0.5,
+                "maximum": 50,
+                "description": "Noise limit, percent (Corona 5 = V-Ray 0.05)"
+              },
+              "passes": {
+                "type": "integer",
+                "minimum": 1,
+                "maximum": 10000,
+                "description": "Pass limit (Corona's passes, V-Ray GPU's samples); left out: none"
+              }
+            },
+            "required": [
+              "scale",
+              "minutes",
+              "noise"
+            ],
+            "description": "An agent's preview: rendered at this size and these limits, nothing saved"
+          },
           "started": {
             "type": "string"
           },
@@ -537,6 +650,7 @@
                     "queued",
                     "applying",
                     "rendering",
+                    "saving",
                     "done",
                     "failed",
                     "stopped"
@@ -550,11 +664,27 @@
                 },
                 "output": {
                   "type": "string",
-                  "description": "The file it renders to, tokens filled in"
+                  "description": "The file it renders to, tokens filled in; saving scene files, the file it saves"
                 },
                 "capped": {
                   "type": "string",
                   "description": "An agent's render with no stop condition: the limits it rendered with"
+                },
+                "frames": {
+                  "type": "object",
+                  "properties": {
+                    "done": {
+                      "type": "integer"
+                    },
+                    "total": {
+                      "type": "integer"
+                    }
+                  },
+                  "required": [
+                    "done",
+                    "total"
+                  ],
+                  "description": "A range rendered by Chaos Vantage: frames finished and in all"
                 },
                 "started": {
                   "type": "string"
@@ -1209,7 +1339,7 @@
       "get": {
         "operationId": "getHealth",
         "summary": "Status",
-        "description": "Whether Scene Manager is running and connected to 3ds Max.",
+        "description": "Whether Scene Manager is running, and the app it is connected to.",
         "responses": {
           "200": {
             "description": "The service is up",
@@ -4012,6 +4142,39 @@
                   "agent": {
                     "type": "boolean",
                     "description": "An agent's render: a renderer with no stop condition gets limits (put back after), and a render past 10 min is cancelled"
+                  },
+                  "save": {
+                    "type": "boolean",
+                    "description": "false: previews, nothing saved (the output's Save file, V-Ray's raw image and split channels, Corona's autosave switched off for each render, put back after); the setups are not changed"
+                  },
+                  "vantage": {
+                    "type": "boolean",
+                    "description": "Render with Chaos Vantage (3ds Max, V-Ray GPU): each setup applied, then rendered by Vantage through the live link at its output size and saved to its output path; Vantage's own settings for the rest. Vantage and the live link are started when they are not."
+                  },
+                  "files": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "max",
+                          "vrscene"
+                        ],
+                        "description": "`max`: a 3ds Max file (a copy; the open scene keeps its own name); `vrscene`: a V-Ray scene (V-Ray the renderer)"
+                      },
+                      "folder": {
+                        "type": "string",
+                        "description": "The folder the files go to; left out: the scene's Batch save folder, else the scene file's folder"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ],
+                    "description": "Save scene files instead of rendering (3ds Max): each setup applied, then the scene saved in the folder as a 3ds Max file or a V-Ray scene, named from the scene's template (`sceneFiles` in the document; one there is replaced)"
+                  },
+                  "background": {
+                    "type": "boolean",
+                    "description": "Render in the background (3ds Max): the scene saved as a copy, opened by a windowless 3ds Max of the same version (3dsmaxbatch) on this computer, and the setups rendered there one after another, scripts and all, while 3ds Max stays free. Stop closes it at once."
                   }
                 },
                 "required": [
@@ -4106,6 +4269,455 @@
         ]
       }
     },
+    "/render/files": {
+      "get": {
+        "operationId": "getRenderFiles",
+        "summary": "Scene files",
+        "description": "What setups can be saved as instead of rendered.",
+        "responses": {
+          "200": {
+            "description": "What setups can be saved as",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "max": {
+                      "type": "boolean",
+                      "description": "3ds Max files (3ds Max)"
+                    },
+                    "vrscene": {
+                      "type": "boolean",
+                      "description": "V-Ray scenes (3ds Max with V-Ray the renderer)"
+                    },
+                    "sceneFolder": {
+                      "type": "string",
+                      "description": "The scene file's folder, where they go by default; empty for a scene not saved yet"
+                    }
+                  },
+                  "required": [
+                    "max",
+                    "vrscene",
+                    "sceneFolder"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      }
+    },
+    "/render/files/preview": {
+      "post": {
+        "operationId": "previewRenderFiles",
+        "summary": "Scene file names",
+        "description": "The files these setups would be saved as, from the scene's Batch save options (nothing saved).",
+        "requestBody": {
+          "description": "The setups, and what they are saved as",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "setups": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "files": {
+                    "type": "object",
+                    "properties": {
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "max",
+                          "vrscene"
+                        ],
+                        "description": "`max`: a 3ds Max file (a copy; the open scene keeps its own name); `vrscene`: a V-Ray scene (V-Ray the renderer)"
+                      },
+                      "folder": {
+                        "type": "string",
+                        "description": "The folder the files go to; left out: the scene's Batch save folder, else the scene file's folder"
+                      }
+                    },
+                    "required": [
+                      "kind"
+                    ]
+                  },
+                  "options": {
+                    "type": "object",
+                    "properties": {
+                      "folder": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "description": "Batch save options to preview instead of the scene's (as they are being edited)"
+                  }
+                },
+                "required": [
+                  "setups",
+                  "files"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The folder (empty: none to save to) and each setup's file",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "folder": {
+                      "type": "string"
+                    },
+                    "paths": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "folder",
+                    "paths"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No DCC or CAD app is connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      }
+    },
+    "/render/interactive": {
+      "get": {
+        "operationId": "getInteractive",
+        "summary": "Interactive",
+        "description": "The renderer's interactive render (V-Ray's IPR, V-Ray GPU's, Corona's interactive): whether there is one, and whether it runs.",
+        "responses": {
+          "200": {
+            "description": "The interactive render",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "available": {
+                      "type": "boolean",
+                      "description": "The app and its renderer have an interactive render here (3ds Max: V-Ray, V-Ray GPU, Corona)"
+                    },
+                    "renderer": {
+                      "type": "string",
+                      "description": "The renderer (its class); empty when the app cannot say"
+                    },
+                    "kind": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Which interactive render (vray, vray-gpu, corona); null: none"
+                    },
+                    "running": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "available",
+                    "renderer",
+                    "kind",
+                    "running"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      },
+      "post": {
+        "operationId": "setInteractive",
+        "summary": "Start or stop interactive",
+        "description": "Start or stop the renderer's interactive render, into its frame buffer. Starting is refused while a batch render runs.",
+        "requestBody": {
+          "description": "What to do",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "start",
+                      "stop"
+                    ]
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The interactive render now",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "available": {
+                      "type": "boolean",
+                      "description": "The app and its renderer have an interactive render here (3ds Max: V-Ray, V-Ray GPU, Corona)"
+                    },
+                    "renderer": {
+                      "type": "string",
+                      "description": "The renderer (its class); empty when the app cannot say"
+                    },
+                    "kind": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Which interactive render (vray, vray-gpu, corona); null: none"
+                    },
+                    "running": {
+                      "type": "boolean"
+                    }
+                  },
+                  "required": [
+                    "available",
+                    "renderer",
+                    "kind",
+                    "running"
+                  ]
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "No interactive render here",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A batch render is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No DCC or CAD app is connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      }
+    },
+    "/render/log": {
+      "get": {
+        "operationId": "getRenderLog",
+        "summary": "Log",
+        "description": "What the app's own log (3ds Max's Max.log) says about one setup of the current or last batch: the lines written while it ran, the last 200 (as it goes, for the one under way).",
+        "parameters": [
+          {
+            "schema": {
+              "type": [
+                "integer",
+                "null"
+              ],
+              "minimum": 0,
+              "description": "The setup's place in the batch, from 0"
+            },
+            "required": false,
+            "description": "The setup's place in the batch, from 0",
+            "name": "item",
+            "in": "query"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Its lines; none for an app without a log",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "lines": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "time": {
+                            "type": "string",
+                            "description": "HH:MM:SS"
+                          },
+                          "level": {
+                            "type": "string",
+                            "description": "INF, WRN, ERR, DBG"
+                          },
+                          "text": {
+                            "type": "string"
+                          }
+                        },
+                        "required": [
+                          "time",
+                          "level",
+                          "text"
+                        ]
+                      }
+                    }
+                  },
+                  "required": [
+                    "lines"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      }
+    },
+    "/render/preview": {
+      "post": {
+        "operationId": "previewRender",
+        "summary": "Preview",
+        "description": "An agent's quick look at one setup: applied, then rendered smaller and shorter than it is set (its size scaled, the renderer's time, noise and pass limits; put back after), nothing saved, no scripts, no render number taken. The frame buffer holds the picture (`/scene/look`). The scene's quality levels are not touched. Refused while an interactive render runs.",
+        "requestBody": {
+          "description": "The setup, and what differs from the defaults (25 %, 1 min, 5 % noise)",
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "scale": {
+                    "type": "number",
+                    "minimum": 1,
+                    "maximum": 100,
+                    "description": "Percent of the setup's render size"
+                  },
+                  "minutes": {
+                    "type": "number",
+                    "minimum": 0.1,
+                    "maximum": 10,
+                    "description": "Time limit"
+                  },
+                  "noise": {
+                    "type": "number",
+                    "minimum": 0.5,
+                    "maximum": 50,
+                    "description": "Noise limit, percent (Corona 5 = V-Ray 0.05)"
+                  },
+                  "passes": {
+                    "type": "integer",
+                    "minimum": 1,
+                    "maximum": 10000,
+                    "description": "Pass limit (Corona's passes, V-Ray GPU's samples); left out: none"
+                  },
+                  "setup": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "setup"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Started",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BatchRender"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such setup",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "A render is running",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No DCC or CAD app is connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      }
+    },
     "/render/stop": {
       "post": {
         "operationId": "stopRender",
@@ -4121,6 +4733,10 @@
                   "properties": {
                     "ok": {
                       "type": "boolean"
+                    },
+                    "note": {
+                      "type": "string",
+                      "description": "What to know: an app that ends the frame it renders first"
                     }
                   },
                   "required": [
@@ -4136,6 +4752,50 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Rendering"
+        ]
+      }
+    },
+    "/render/vantage": {
+      "get": {
+        "operationId": "getRenderVantage",
+        "summary": "Vantage",
+        "description": "Whether setups can be rendered with Chaos Vantage.",
+        "responses": {
+          "200": {
+            "description": "Whether Vantage can render",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "installed": {
+                      "type": "boolean",
+                      "description": "3ds Max with Chaos Vantage and a V-Ray that has the live link"
+                    },
+                    "gpu": {
+                      "type": "boolean",
+                      "description": "V-Ray GPU is the renderer now (the live link is V-Ray GPU's)"
+                    },
+                    "elsewhere": {
+                      "type": [
+                        "string",
+                        "null"
+                      ],
+                      "description": "Vantage is rendering for another 3ds Max open on this computer: that one's scene file name (empty for a scene not saved yet). Null: Vantage is free. Vantage renders for one 3ds Max at a time; a render asked meanwhile is refused."
+                    }
+                  },
+                  "required": [
+                    "installed",
+                    "gpu",
+                    "elsewhere"
+                  ]
                 }
               }
             }
@@ -4610,6 +5270,10 @@
                   "agent": {
                     "type": "boolean",
                     "description": "An agent's render (as POST /render)"
+                  },
+                  "save": {
+                    "type": "boolean",
+                    "description": "false: previews, nothing saved (as POST /render)"
                   }
                 }
               }
@@ -8433,6 +9097,65 @@
         ]
       }
     },
+    "/scene/map-pick": {
+      "get": {
+        "operationId": "getMapPick",
+        "summary": "Material Editor map",
+        "description": "The map the Material Editor shows, for a map slot.",
+        "responses": {
+          "200": {
+            "description": "The Material Editor's map, null when it shows none",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "editor": {
+                      "type": [
+                        "object",
+                        "null"
+                      ],
+                      "properties": {
+                        "target": {
+                          "type": "string"
+                        },
+                        "name": {
+                          "type": "string"
+                        },
+                        "class": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "target",
+                        "name",
+                        "class"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "editor"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No DCC or CAD app is connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Scene"
+        ]
+      }
+    },
     "/scene/maps": {
       "get": {
         "operationId": "listMaps",
@@ -8593,6 +9316,46 @@
                   "required": [
                     "objects",
                     "editor"
+                  ]
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "No DCC or CAD app is connected",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Scene"
+        ]
+      }
+    },
+    "/scene/names": {
+      "post": {
+        "operationId": "readNames",
+        "summary": "Read names again",
+        "description": "Read the tables' rows from the app again: their names (a layer renamed, which 3ds Max does not report) and what the scene no longer has.",
+        "responses": {
+          "200": {
+            "description": "The names' count: it moves when they were read",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "names": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "names"
                   ]
                 }
               }
@@ -8852,7 +9615,7 @@
                       "maxscript",
                       "python"
                     ],
-                    "default": "maxscript"
+                    "description": "By default a .py file's Python, else the app's own: MaxScript in 3ds Max, Python elsewhere"
                   },
                   "code": {
                     "type": "string"
@@ -8928,7 +9691,7 @@
       "post": {
         "operationId": "selectTargets",
         "summary": "Select",
-        "description": "Select objects in 3ds Max.",
+        "description": "Select objects in 3ds Max; with `properties`, one object's properties open too (3ds Max's Modify panel).",
         "requestBody": {
           "description": "RenderKit addresses to select in the app",
           "content": {
@@ -8941,6 +9704,9 @@
                     "items": {
                       "type": "string"
                     }
+                  },
+                  "properties": {
+                    "type": "boolean"
                   }
                 },
                 "required": [

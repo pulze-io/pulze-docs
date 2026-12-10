@@ -22,6 +22,14 @@ The Scene Manager service only accepts connections from the same computer, so th
 
 Every call needs a Scene Manager licence on the computer, except `GET /health`. That one always answers: it tells you whether 3ds Max is connected (`connected`), whether there is a licence (`licensed`), and whether 3ds Max is busy (`busy`).
 
+## Several 3ds Max
+
+When Scene Manager is open in more than one 3ds Max, `GET /health` lists them in `hosts`, each with its process id (`pid`), `app` and scene `file`. To send a call to one of them, add the `X-SceneManager-Host` header with its `pid`. Where you can only give a URL, such as an image link, add `?hostPid=<pid>` instead. A call that names none goes to the 3ds Max used last.
+
+```bash
+curl http://127.0.0.1:45710/api/v1/setups -H "X-SceneManager-Host: 12345"
+```
+
 ## Activate and render setups
 
 <CodeGroup>
@@ -78,4 +86,4 @@ When no endpoint does what you need, `POST /scene/script` runs MaxScript or Pyth
 | 403 | The endpoint is reserved for the Scene Manager UI |
 | 404 | The setup, folder, module or comment doesn't exist |
 | 409 | The scene is read-only, a batch render is running, or 3ds Max is busy. When busy, the answer has `"busy": true`: try again shortly |
-| 503 | Scene Manager is running, but 3ds Max isn't connected |
+| 503 | Scene Manager is running, but 3ds Max isn't connected, or the one you named has closed |

@@ -7,6 +7,35 @@ mode: "wide"
 rss: true
 ---
 
+<Update label="3.0.2 beta" description="December 9, 2026">
+Scene Manager 3.0.2 beta lets you work in several 3ds Max at once and fixes groups and ticked setups being lost when a scene was reopened.
+
+**New Features:**
+- Several 3ds Max open at the same time, each with its own panel
+- Columns in the setup list, such as Camera and Resolution
+- Choose which setup a variation set renders with, in the set's header
+- Set the samples and denoiser Chaos Vantage renders with, per setup
+
+**Improvements:**
+- Faster panel opening in 3ds Max
+- Refreshing the Layers module picks up layers renamed or deleted in 3ds Max
+- Refreshing LightMix and Render elements reads their current values from the scene
+- Skipped values show the row's name instead of an internal ID
+- Chaos Vantage shows frame progress when rendering a frame range
+- Opening, saving and rendering heavy scenes no longer times out
+- Your licence keeps working offline
+- The installer and uninstaller ask you to close 3ds Max before they continue
+
+**Fixes:**
+- Fixed groups and ticked setups being lost when a scene was reopened
+- Fixed object transforms not applying
+- Fixed the viewport keeping the previous setup's view until you clicked it
+- Fixed Chaos Vantage rendering with only 1 sample
+- Fixed Chaos Vantage not starting while V-Ray GPU's interactive render was running
+- Fixed tokens such as `{{camera}}` in output paths being reported as unknown
+- Fixed "No setups yet" flashing while a scene opens
+</Update>
+
 <Update label="3.0.1 beta" description="November 16, 2026">
 Render in the background, support for Chaos Vantage and a round of fixes.
 
