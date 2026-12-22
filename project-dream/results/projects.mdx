@@ -4,7 +4,7 @@ description: "Organize jobs into projects and nested folders, move work between 
 keywords: ['Project Dream projects', 'Playground', 'Latest', 'team projects', 'project folders']
 ---
 
-A **project** is a container for jobs, much like a folder for a client, a building or a camera angle. Whichever project is selected in the left sidebar when you press **Dream** is where the new job lands.
+A **project** is a container for jobs, much like a folder for a client, a building or a camera angle. Whichever project is selected in the project list on the right when you press **Dream** is where the new job lands.
 
 <Frame caption="The project list with Playground, Latest, Team projects and nested folders">
   <img src="/images/project-dream/pd_projects_list.webp" alt="Project list: New project, Search projects, Playground and Latest, Team projects, and nested folders (Aurora Hotel › Interiors) with job counts and unseen badges" />
@@ -12,12 +12,15 @@ A **project** is a container for jobs, much like a folder for a client, a buildi
 
 ## Built-in views
 
-Two special entries sit at the top of the project list:
+Three special entries sit at the top of the project list:
 
 | View | Purpose |
 |---|---|
-| **Playground** | Your default scratchpad. Any job submitted without picking another project lands here, and jobs created through the [Claude connector](/project-dream/integrations/claude-connector) always land here. |
+| **Playground** | Your default scratchpad. Any job submitted without picking another project lands here, including jobs from the [Claude connector](/project-dream/integrations/claude-connector) unless you name a project. |
 | **Latest** | A combined feed of your newest jobs across every project in one place. |
+| **Favourites** | Every job you marked with a heart, from all projects. |
+
+**Latest** and **Favourites** only collect jobs from other projects. If one of them is open when you press **Dream**, the new job is saved to the **Playground**.
 
 ## Organizing projects and folders
 
@@ -25,7 +28,7 @@ Two special entries sit at the top of the project list:
 - **Group into folders:** folders hold related projects and can be nested several levels deep. Drag projects into a folder to file them away. Deleting a folder moves the projects inside it up one level without deleting their jobs.
 - **Rename and sort:** press **F2** to rename a selected project. Sort the list by name or last modified date, or drag items into your preferred order.
 - **Cover image:** Project Dream automatically updates each project's cover thumbnail from its latest result.
-- **Move jobs:** drag any job card from the feed onto another project in the sidebar to move it there.
+- **Move jobs:** drag any job card from the feed onto another project in the project list to move it there.
 
 Open a project's menu for **Share with team**, **Mark all as seen**, **Clear project** (deletes every job inside the project while keeping the project itself) and **Delete project**.
 

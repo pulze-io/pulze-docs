@@ -1,14 +1,14 @@
 ---
 title: "Video"
 description: "Animate stills, upscale footage to 4K, and restyle existing videos in Project Dream."
-keywords: ['Animate Image', 'image to video', 'Video Upscale', 'Edit Video', 'Kling', 'Veo', 'Seedance', 'TopazLabs Video AI']
+keywords: ['Animate Image', 'image to video', 'Video Upscale', 'Edit Video', 'Kling', 'Seedance', 'TopazLabs Video AI']
 ---
 
 Three video job types sit under **Video** on the left rail: **Animate Image** creates clips from text or stills, **Video Upscale** enlarges and smooths existing footage, and **Edit Video** restyles or alters a clip you already have.
 
 ## Animate Image
 
-Animate Image turns one or more stills into a video clip, or generates a clip from text alone. **Seedance 2.0 Fast** is the default model; others include **Kling 3.0**, **Veo 3.1**, **Seedance 2.5**, **Runway Gen-4.5**, **Hailuo** and **Wan**.
+Animate Image turns one or more stills into a video clip, or generates a clip from text alone. **Seedance 2.0 Fast** is the default model; others include **Seedance 2.5**, **Kling 3.0 Pro**, **Gemini Omni 1.2 Flash**, **RunwayML Gen4.5**, **MiniMax Hailuo 3** and **Wan 3.0 Prime**.
 
 Use **Filter by mode** in the model picker to narrow the list to models that accept the inputs you want to work with:
 
@@ -17,7 +17,7 @@ Use **Filter by mode** in the model picker to narrow the list to models that acc
 | **Text to video** | A prompt alone, with no source image. |
 | **Image to video** | A single start frame that the clip animates from. |
 | **First & Last frames** | Both a start frame and an end frame; the model bridges the motion between them. Press **Swap** to reverse the two frames. |
-| **Reference Images** | Up to 6 images of people, products or spaces to carry consistently through the clip. |
+| **Reference Images** | Up to 9 images, depending on the model, of people, products or spaces to carry consistently through the clip. |
 
 <Frame caption="First & Last frames in Animate Image, bridging two shots of a forest cabin">
   <img src="/images/project-dream/pd_video_first_last.webp" alt="Animate Image with a prompt 'Slow dolly from the garden towards the front door', Describe video from first & last frame, and two forest cabin shots as Start frame and End frame with a Swap button" />
@@ -40,7 +40,7 @@ Press **Describe video from input image** to have Project Dream write a camera-a
 Video Upscale enlarges footage up to 4K, doubles frame rates through interpolation, or stretches clips into slow motion.
 
 - **Input:** an MP4 file up to 50 MB. Once loaded, Project Dream displays its resolution, duration and frame rate.
-- **Models:** **TopazLabs Video AI** is the default (with presets such as **Starlight** and **Astra**). Other options include **Magnific Creative**, **Magnific Precision**, **FLUX Video Upscale** and **FlashVSR**.
+- **Models:** **TopazLabs Video AI** is the default (with presets such as **Starlight** and **Astra**). Other options include **Magnific Creative**, **Magnific Precision**, **FLUX Video Upscale** and **FlashVSR+**.
 - **Settings:** **Upscale ratio**, **Frame interpolation**, **Slowmo** (keeps the frame rate constant while stretching the duration), **Creativity** and **Sharpness**.
 - **Cost:** billed per second of video.
 
@@ -50,7 +50,7 @@ Edit Video restyles or alters an existing clip: change the season, swap material
 
 - **Input video:** up to 1920 px wide; larger videos are scaled down automatically.
 - **Additional inputs:** depending on the model, you can supply a **Re-styled first frame** (edit the opening frame in [Edit Image](/project-dream/job-types/edit-image) first so the rest of the clip matches its look), **Reference Images** and a prompt.
-- **Models:** **Seedance 2.0** is the default, alongside **Runway Aleph 2**, **Kling o3**, **Luma Ray**, **Gemini Omni Flash** and others.
+- **Models:** **Seedance 2.5** is the default, alongside **Runway Aleph 2**, **Kling o3**, **Luma Ray3.2**, **Gemini Omni 1.2 Flash** and others.
 - **Cost:** billed per second of the source video.
 
 <Frame caption="Edit Video turning a summer aerial clip into a snowy winter dusk">

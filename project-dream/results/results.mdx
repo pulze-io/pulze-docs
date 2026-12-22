@@ -16,7 +16,7 @@ Jobs appear in the feed immediately, newest first, grouped by day. Switch the la
 - **Bulk select:** tick a job's checkbox (or Shift-click across a range) to select several jobs at once, then press **Delete** to remove them.
 
 <Frame caption="The job feed in grid view with the Filters panel open">
-  <img src="/images/project-dream/pd_results_feed.webp" alt="Job feed in grid view with the Filters panel open: Job type (All, Text to Image, Creative Upscaler), Rating, and Show only With notes / Unseen jobs" />
+  <img src="/images/project-dream/pd_results_feed.webp" alt="Job feed in grid view with the Filters panel open: Job type (All, Text to Image, Creative Upscaler), Rating, and Show only Active job type / With notes / Unseen jobs / Favourites" />
 </Frame>
 
 ## The job card
@@ -36,7 +36,7 @@ Each card holds the result thumbnails alongside the prompt, model, rating and ac
 
 ### Failed jobs
 
-When a job fails, its card displays the error message along with two actions: **Retry** runs the job again at no extra cost, and **Refund** deletes the job and returns its credits to your balance.
+When a job fails, its card displays the error message along with two actions: **Retry** runs the job again at no extra cost, and **Refund** deletes the job and returns its credits to your balance. Failed [Darkroom](/project-dream/workspaces/darkroom#cost) edits, [Canvas](/project-dream/workspaces/canvas) jobs and jobs started [from Claude](/project-dream/integrations/claude-connector) are refunded automatically instead.
 
 ## Result actions
 
@@ -46,7 +46,7 @@ Hover over a result thumbnail or open it in the viewer to reach its actions:
 |---|---|
 | **Download image** | Saves the image as uncompressed PNG or 90% JPG. |
 | **Copy image to clipboard** / **Copy Image URL** | Copies either the image pixels or a direct link to the result. |
-| **Send result to** | Loads the output straight into **Edit image**, **Creative upscale**, **Simple upscale**, **Enhance characters**, **Animate Image**, **Image to 3D Model** or **Create variations**. |
+| **Send result to** | Loads the output straight into **Edit image**, **Creative upscale**, **Simple upscale**, **Enhance characters**, **Animate Image**, **Image to 3D Model** or **Image to image** (labelled **Create variations** on the thumbnail), which reworks the result from a new description. **Simple upscale** opens its own window and enlarges the image without the Creative Upscaler's full settings. |
 | **Send to canvas** / **Send to graph** | Drops the result onto a [Canvas](/project-dream/workspaces/canvas) or into a [Flow Graph](/project-dream/workspaces/flow-graph). |
 | **Open in Darkroom** | Starts a [Darkroom](/project-dream/workspaces/darkroom) session on the result, so you can refine it region by region. |
 | **Send to Photoshop** | Places the result directly into the active Photoshop document (requires the desktop app and the Photoshop plugin). |

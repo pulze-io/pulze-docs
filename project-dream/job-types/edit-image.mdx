@@ -1,7 +1,7 @@
 ---
 title: "Edit Image"
 description: "Modify an existing image with plain instructions, steered by reference images, painted masks and drawn annotations."
-keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Nano Banana 2', 'Project Dream']
+keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Seedream', 'Nano Banana', 'Project Dream']
 ---
 
 **Edit Image** changes an existing image according to a plain instruction, such as *"Make it winter"*, *"Add a tree in the foreground"*, or *"Turn this viewport into a photorealistic render, keep the architecture exactly the same."* It is the primary job type for turning work-in-progress viewports into finished visuals and iterating on renders without re-rendering the scene.
@@ -12,7 +12,7 @@ keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Nano 
 
 ## Inputs
 
-- **Images:** add 1 to 6 images, depending on what the chosen model accepts. The **first image is always the one being edited**; any additional images act as references (for example, *"put this chair into the living room"*). Drag thumbnails to change their order, or press **Asset library** to add a ready-made material, reference or character. See [Asset library](/project-dream/results/asset-library).
+- **Images:** add 1 to 9 images, depending on what the chosen model accepts. The **first image is always the one being edited**; any additional images act as references (for example, *"put this chair into the living room"*). Drag thumbnails to change their order, or press **Asset library** to add a ready-made material, reference or character. See [Asset library](/project-dream/results/asset-library).
 - **Prompt:** write an instruction of at least 7 characters. Short, direct instructions that name both the change and what must remain untouched work best.
 - **Prompt helpers:** **Describe image** drafts a prompt from your input image, the **Prompt Builder** writes one from a short request, and **Color palette** applies the colors of another image. See [Prompts](/project-dream/results/prompts#built-in-prompt-helpers).
 
@@ -20,7 +20,7 @@ keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Nano 
 
 | Setting | What it does |
 |---|---|
-| **Model** | Defaults to **Nano Banana 2**. Models tagged **Supports masking** accept a painted mask. |
+| **Model** | Defaults to **Seedream 5.5 Edit**. Models tagged **Supports masking** accept a painted mask. |
 | **Aspect ratio** | **Auto** preserves the shape of the input image. Pick a specific ratio when combining several reference images of different shapes. |
 | **Upscale result to 4K** | Runs a 2× upscale after the edit finishes. Increases the credit cost. |
 | **Layer decomposition** | Splits the finished result into separate editable layers, on models that support it. |
@@ -33,7 +33,7 @@ A mask tells Project Dream where the edit is allowed to happen; everything outsi
 
 <Steps>
   <Step title="Open the mask editor">
-    In the **Mask** block, press **Draw mask**, or press **Browse mask image** to load a mask you prepared in another application.
+    Click the **Mask** tile, or its folder icon (**Browse mask image**) to load a mask you prepared in another application.
   </Step>
   <Step title="Paint the area to change">
     Brush over the region the edit should affect. Hold **Alt** to erase, adjust **Brush size** as needed, or press **Invert mask** to flip the selection.
@@ -44,7 +44,7 @@ A mask tells Project Dream where the edit is allowed to happen; everything outsi
 </Steps>
 
 <Frame caption="The mask editor with the sofa masked for replacement">
-  <img src="/images/project-dream/pd_edit_mask_editor.webp" alt="Inpaint mask editor over a loft living room with the leather sofa painted in orange, brush and eraser tools, brush size and feather sliders, 9.8% masked and Save mask" />
+  <img src="/images/project-dream/pd_edit_mask_editor.webp" alt="Inpaint mask editor over a loft living room with the leather sofa painted in orange, rectangle, brush, pen and eraser tools, brush size and feather sliders, 10.2% masked and Save mask" />
 </Frame>
 
 <Note>

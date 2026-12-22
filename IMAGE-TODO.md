@@ -311,7 +311,7 @@ All 47 are placed as `/images/project-dream/<name>.webp`, made with `scripts/dre
 - [x] `pd_edit_draw_annotate.webp` (1424x600): Left: a living room with a red rectangle on the empty wall labelled 'large abstract painting' and a circle on the floor labelled 'round rug'. Right: the result with a painting and a round rug in those places. Caption: "Draw and annotate: the drawing and the result"
 
 ### modes/text-and-image-to-image.mdx
-- [x] `pd_t2i_composer.webp` (1424x1044): Text to Image composer: model picker set to Nano Banana 2, aspect ratio shapes with 16:9 selected, Refine image toggle, and a prompt describing a Nordic cabin at dusk. Caption: "Text to Image settings"
+- [x] `pd_t2i_composer.webp` (1424x1044): Text to Image composer: model picker set to Seedream 5.5, aspect ratio shapes with 16:9 selected, Refine image toggle, and a prompt describing a Nordic cabin at dusk. Caption: "Text to Image settings"
 - [x] `pd_i2i_presets.webp` (1424x500): Three results from the same clay viewport of a facade: Touchup (almost unchanged, cleaner), Default (photoreal), Re-imagine (materials and planting reinterpreted). Caption: "Same viewport at Touchup, Default and Re-imagine"
 - [x] `pd_i2i_reference_mood.webp` (1424x500): Three panels: a daylight viewport, a warm sunset reference photo, and the result with the viewport's composition and the reference's sunset light. Caption: "Reference mood: input, mood image, result"
 

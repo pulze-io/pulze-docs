@@ -97,30 +97,32 @@ A 3ds Max plugin for organizing scenes into setups, each with its own cameras, l
 - Changelog: /scene-manager/changelog
 
 ### Project Dream
-An AI studio for architectural visualization and 3D work. It brings the leading image, video, 3D and audio models (Pulze's own, plus Nano Banana, Seedream, Kling, Veo, Magnific, Topaz and others) into one app. Users pick a **job type** on the left rail, choose a **model** (every job type has a default), add inputs, and press **Dream** (Ctrl + Enter). That creates a **job**, which lands in a **project** (the **Playground** by default) and costs **credits**. Pulze's own models are free with a license. Available as a web app (dream.pulze.io, also on phones), a Windows desktop app with 3D-app plugins, a Photoshop plugin, and a Claude connector.
+An AI studio for architectural visualization and 3D work. It brings the leading image, video, 3D and audio models (Pulze's own, plus Nano Banana, Seedream, Kling, Seedance, Magnific, Topaz and others) into one app. Users pick a **job type** on the left rail, choose a **model** (every job type has a default), add inputs, and press **Dream** (Ctrl + Enter). That creates a **job**, which lands in a **project** (the **Playground** by default) and costs **credits**. Pulze's own models are free with a license. Available as a web app (dream.pulze.io, also on phones), a Windows desktop app with 3D-app plugins, a Photoshop plugin, and a Claude connector.
 
 #### Overview
 - Introduction: /project-dream/index
 - How it works (job types, models, jobs, projects, credits, chaining): /project-dream/how-it-works
 
 #### Getting Started
+- Quick start (viewport → Edit Image → upscale): /project-dream/getting-started/quick-start
 - Installation (web vs desktop, installer, supported app versions, accounts): /project-dream/getting-started/installation
 - The interface (header, job type rail, composer, Dream dock, feed, Home, phones): /project-dream/getting-started/interface
-- Quick start (viewport → Edit Image → upscale): /project-dream/getting-started/quick-start
 
 #### Job types
 - Text to Image & Image to Image (prompt or viewport → new image; Creativity/Resemblance presets, Reference mood, Magic salt): /project-dream/job-types/text-and-image-to-image
-- Edit Image (change an image with instructions; up to 6 inputs, mask "only change this region", Draw and annotate): /project-dream/job-types/edit-image
+- Edit Image (change an image with instructions; up to 9 inputs, mask "only change this region", Draw and annotate): /project-dream/job-types/edit-image
 - Creative Upscaler (ClearVision, Magnific Creative, Magnific Precision v2, Clarity AI; "precision upscale" is Magnific Precision): /project-dream/job-types/creative-upscaler
 - Character Enhancer (realistic people; auto-detected characters, selection editor, presets): /project-dream/job-types/character-enhancer
 - Video (Animate Image with text/image/first & last/reference modes, Video Upscale, Edit Video): /project-dream/job-types/video
 - 3D & Audio (Image to 3D Model, Audio Generation for sound effects, Music Generation): /project-dream/job-types/3d-and-audio
 
-#### Results
-- Working with results (feed, job card, failed jobs, result actions, viewer, artifacts): /project-dream/results/results
+#### Prompts & Assets
 - Prompts (instruction vs descriptive style, Enhance, Describe image, Prompt Builder, Color palette, prompt review): /project-dream/results/prompts
 - Asset library (materials, references and characters to use as input images; upload, generate, save results, share with a team): /project-dream/results/asset-library
-- Projects (Playground, Latest, folders, team projects): /project-dream/results/projects
+
+#### Results
+- Working with results (feed, job card, failed jobs, result actions, viewer, artifacts): /project-dream/results/results
+- Projects (Playground, Latest, Favourites, folders, team projects): /project-dream/results/projects
 - Showcase (public and team galleries): /project-dream/results/showcase
 
 #### Workspaces
@@ -131,7 +133,7 @@ An AI studio for architectural visualization and 3D work. It brings the leading 
 #### Integrations
 - 3D app plugins (fetch the Viewport or VFB under Connections → Plugin connections; 3ds Max, Maya, Revit, Rhino, SketchUp, Cinema 4D, Blender): /project-dream/integrations/plugins
 - Photoshop (selection in, result placed back as a layer or smart object): /project-dream/integrations/photoshop
-- Claude connector (https://dream-mcp.pulze.io; existing users only, jobs land in the Playground, personal credits): /project-dream/integrations/claude-connector
+- Claude connector (https://dream-mcp.pulze.io; existing users only; jobs use the Playground and personal credits unless another project or team is named): /project-dream/integrations/claude-connector
 
 #### Account
 - Credits & licenses (pricing basis, Credit summary spending report, what's free, refunds, 7-day / 250-credit trial, Pro license seats): /project-dream/account/credits-and-licenses

@@ -4,20 +4,26 @@
 #   (cd $DREAM_REPO/packages/frontend && node <this dir>/shoot.mjs)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-darkroom.mjs --only selected-layer,region-prompt,preview,assistant --themes dark --out <this dir>/shots/darkroom)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-graph.mjs --only overview --themes dark --out <this dir>/shots/workspaces/graph)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-graph.mjs --only overview,context-menu,running --themes dark --out <this dir>/shots/graph)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-canvas.mjs --only board,floater-anchored,peers --themes dark --out <this dir>/shots/canvas)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-showcase.mjs --only wide --themes dark --out <this dir>/shots/showcase)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-jobcard.mjs --only completed,improve --themes dark --out <this dir>/shots/jobcard)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-canvas.mjs --only board --themes dark --out <this dir>/shots/workspaces/canvas)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-mobile.mjs --only feed,composer --themes dark --out <this dir>/shots/mobile)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-composer.mjs --only builder-result,palette --themes dark --out <this dir>/shots/composer-tools)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-materials.mjs --only selected,generate-done --themes dark --out <this dir>/shots/materials)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-references.mjs --only selected,save-chooser --themes dark --out <this dir>/shots/references)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-credits.mjs --only summary --themes dark --out <this dir>/shots/credit-summary)
+# ONLY="pd_a pd_b" build.sh renders just those images.
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${DREAM_REPO:?set DREAM_REPO to your pulze-dream checkout}"
 O=../../images/project-dream
 # the composer's Input image block, cut from the 4x composer shot (source px)
 node "$DREAM_REPO/.claude/skills/marketing-update/scripts/crop.mjs" shots/composer-connections.dark.png shots/composer-input-crop.png 60 2630 1440 690
-f() { node render.mjs frame "shots/$1" "$O/$2.webp" "$3" "${@:4}"; }
-h() { node render.mjs html "src/$1.html" "$O/pd_$1.webp" "$2"; }
+want() { [ -z "${ONLY:-}" ] || [[ " $ONLY " == *" $1 "* ]]; }
+f() { want "$2" || return 0; node render.mjs frame "shots/$1" "$O/$2.webp" "$3" "${@:4}"; }
+h() { want "pd_$1" || return 0; node render.mjs html "src/$1.html" "$O/pd_$1.webp" "$2"; }
 
 f app-home.dark.png          pd_ui_home               1424x1044
 f app-model-picker.dark.png  pd_concepts_model_picker 1424x1044
@@ -45,8 +51,8 @@ c credits/default.dark.png     credits-crop.png       512 371 1536 1058
 c settings/desktop.dark.png    settings-crop.png      512 292 1536 1216
 c badge-teams.dark.png         teams-crop.png         1640 0 1240 650
 c badge-license.dark.png       license-crop.png       1640 0 1240 620
-c graph/overview.dark.png      graph-overview-crop.png 688 160 1808 1200
-c graph/context-menu.dark.png  graph-menu-crop.png    688 160 1392 1824
+c graph/overview.dark.png      graph-overview-crop.png 510 120 2200 1080
+c graph/context-menu.dark.png  graph-menu-crop.png    540 120 1800 1800
 c ps-before.png                ps-sel-before.png      232 611 1443 970
 c ps-after.png                 ps-sel-after.png       232 611 1443 970
 c ps-after.png                 ps-layers.png          2608 1440 592 240

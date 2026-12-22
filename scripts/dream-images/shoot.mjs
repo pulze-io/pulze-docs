@@ -1,7 +1,7 @@
 /**
  * Captures the raw UI shots for the Project Dream docs from the pulze-dream screenshot harness.
  *
- *   DREAM_REPO=<pulze-dream checkout> node shoot.mjs [--only name,name]
+ *   DREAM_REPO=<pulze-dream checkout> node shoot.mjs [--only name,name] [--port 9870]
  *
  * Run it from <pulze-dream>/packages/frontend (Vite and Tailwind resolve their config from cwd).
  * Writes shots/<name>.dark.png (dark only: Dream's docs use the dark theme). Frame them with
@@ -13,10 +13,11 @@ import { pathToFileURL } from 'node:url'
 const repo = process.env.DREAM_REPO
 if (!repo) throw new Error('Set DREAM_REPO to your pulze-dream checkout')
 const fe = path.join(repo, 'packages/frontend')
-const { capture, argList } = await import(pathToFileURL(path.join(fe, 'harness/capture.mjs')).href)
+const { capture, argList, argValue } = await import(pathToFileURL(path.join(fe, 'harness/capture.mjs')).href)
 
 const outDir = path.resolve(import.meta.dirname, 'shots')
-const only = argList('--only')
+const only = argList('--only') ?? []
+const port = Number(argValue('--port') ?? 9870) // give each its own to run several at once
 const define = { 'process.env.NODE_ENV': '"production"', 'import.meta.env.VITE_ENVIRONMENT': '""' }
 
 const settle = (page) => page.evaluate(() => document.activeElement?.blur?.()).then(() => page.waitForTimeout(300))
@@ -25,15 +26,9 @@ const APP = [
     { name: 'app-edit', note: 'Classic view, Edit Image day-to-night', viewport: { width: 1424, height: 1044 }, query: { edit: 'night', seed: '4' } },
     {
         name: 'app-classic',
-        note: 'Classic view for the workspaces overview, with the model picked by hand so its name shows',
+        note: 'Classic view for the workspaces overview',
         viewport: { width: 1424, height: 890 },
-        query: { edit: 'night', seed: '4' },
-        act: async (page) => {
-            await page.locator('.modelTrigger').first().click()
-            await page.locator('button:visible', { hasText: 'Google Nano Banana 3' }).first().click()
-            await page.mouse.move(700, 1035)
-            await settle(page)
-        }
+        query: { edit: 'night', seed: '4' }
     },
     { name: 'app-home', note: 'Home page', viewport: { width: 1424, height: 1044 }, query: { page: 'home' } },
     {
@@ -43,7 +38,7 @@ const APP = [
         query: { type: 'instruct', feed: 'mixed', running: '0', seed: '5' },
         act: async (page) => {
             await page.locator('.modelTrigger').first().click()
-            await page.waitForSelector('.modelOption >> visible=true', { timeout: 5000 })
+            await page.waitForSelector('input[placeholder^="Search models"] >> visible=true', { timeout: 5000 })
             await page.waitForTimeout(500)
         }
     },
@@ -84,7 +79,7 @@ const APP = [
         viewport: { width: 1424, height: 1044 },
         query: { type: 'instruct', fixture: 'interior-loft', feed: 'mixed', running: '0' },
         act: async (page) => {
-            await page.getByText('Draw mask').first().click()
+            await page.locator('button.steerThumb').nth(1).click() // the Mask tile
             await page.waitForTimeout(1500)
             // paint the sofa: a few overlapping strokes with the default 140 px brush
             for (const y of [565, 595, 625]) {
@@ -186,7 +181,7 @@ const BADGES = [
 
 const pick = (list) => (only.length ? list.filter((s) => only.includes(s.name)) : list)
 const run = (page, shots, waitFor, scale, prod = page.includes('app')) =>
-    shots.length && capture({ root: fe, page, shots, outDir, port: 9870, themes: ['dark'], waitFor, scale, define: prod ? define : undefined })
+    shots.length && capture({ root: fe, page, shots, outDir, port, themes: ['dark'], waitFor, scale, define: prod ? define : undefined })
 
 await run('/harness/app.html', pick(APP), '#app > *', 2)
 await run('/harness/badges.html', pick(BADGES), 'header', 2, true)

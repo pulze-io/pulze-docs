@@ -234,9 +234,9 @@
           {
             "group": "Getting Started",
             "pages": [
+              "project-dream/getting-started/quick-start",
               "project-dream/getting-started/installation",
-              "project-dream/getting-started/interface",
-              "project-dream/getting-started/quick-start"
+              "project-dream/getting-started/interface"
             ]
           },
           {
@@ -251,11 +251,16 @@
             ]
           },
           {
+            "group": "Prompts & Assets",
+            "pages": [
+              "project-dream/results/prompts",
+              "project-dream/results/asset-library"
+            ]
+          },
+          {
             "group": "Results",
             "pages": [
               "project-dream/results/results",
-              "project-dream/results/prompts",
-              "project-dream/results/asset-library",
               "project-dream/results/projects",
               "project-dream/results/showcase"
             ]

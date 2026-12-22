@@ -6,8 +6,8 @@ keywords: ['Project Dream Claude', 'Dream MCP', 'Claude connector', 'dream-mcp.p
 
 The Project Dream connector exposes Project Dream to Claude over the **Model Context Protocol (MCP)**. Ask in plain language, for example *"Make this render look like a winter evening and upscale it 2×"*, and Claude selects an appropriate model, checks the credit price, runs the job and displays the finished result inside the conversation.
 
-<Frame caption="Running an Edit Image job on Nano Banana 2 directly inside a Claude chat">
-  <img src="/images/project-dream/pd_claude_chat.webp" alt="Claude chat: the user attaches a forest house render and asks Project Dream for a snowy winter evening; Claude reports the Edit Image job on Nano Banana 2 for 13 credits and shows the winter result inline" />
+<Frame caption="Running an Edit Image job directly inside a Claude chat">
+  <img src="/images/project-dream/pd_claude_chat.webp" alt="Claude chat: the user attaches a forest house render and asks Project Dream for a snowy winter evening; Claude reports the Edit Image job and the credit balance, and shows the winter result inline" />
 </Frame>
 
 ## Connecting to Claude
@@ -36,11 +36,12 @@ On Claude Team and Enterprise plans, an organization owner adds the connector on
 
 - **Create and transform:** generate images from text, edit existing images, run upscales and generate video clips.
 - **Inspect models and pricing:** list available models, estimate job costs and check your current credit balance at no cost.
-- **Manage jobs:** check job status, wait for completion, cancel, retry or delete jobs.
+- **Manage jobs:** check job status, wait for completion, cancel or delete jobs. If a job fails, its credits are refunded automatically within a few minutes; ask Claude to run it again as a new job.
 
 ## What to keep in mind
 
 - **Existing account required.** Sign up inside Project Dream first; the connector authenticates existing accounts rather than creating new ones.
-- **Projects and billing.** Jobs submitted through Claude always land in your **Playground** project and draw from your **personal credit balance**, using the same pricing as the app.
+- **Projects.** Jobs land in your **Playground** unless you ask Claude to use another project. Claude can also list, create and organize your projects.
+- **Billing.** Jobs draw from your **personal credit balance**, using the same pricing as the app, even if a team is selected in Project Dream. To pay from a team's balance, ask Claude to do so and name the team. Saving a job to a team project does not charge the team.
 - **Sending source images.** Files attached directly to a Claude chat are not passed through to Project Dream. When an edit, upscale or animation needs an input image, Claude gives you an **upload link** where you drop the file instead.
 - **Cost checks.** Before starting expensive jobs such as video generation, Claude reports the estimated credit price first.
