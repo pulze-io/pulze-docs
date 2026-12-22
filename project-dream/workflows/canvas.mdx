@@ -1,51 +1,56 @@
 ---
 title: "Canvas"
-description: "An infinite board to lay out, compare and edit images, alone or live with your team."
+description: "Lay out renders and references on an infinite board, generate edits and upscales side by side, and collaborate live with your team."
+keywords: ['Project Dream Canvas', 'mood board', 'collaborative image board', 'side by side AI editing', 'team collaboration']
 ---
 
-A Canvas is a free-form board, like a whiteboard for images. Drop in renders and references, arrange them, and generate edits and upscales right next to the source. Share it with your team and work on it together, live.
+A **Canvas** is an infinite, free-form board built for visual iteration. Drop in renders, screenshots and material references, arrange them however you like, and run edits or upscales right beside the source image. Share the board with your team to review options and generate together in real time.
 
-<Frame caption="A canvas with a source image, its edits and notes">
+<Frame caption="A Canvas combining source renders, running edits, sticky notes, labels and a link card">
   <img src="/images/project-dream/pd_canvas_overview.webp" alt="Canvas board 'Kitchen study': renders in a grid, jobs Running, Generating and Failed with Retry, a group with a sticky note 'Client wants warmer wood' and a text label, a freehand stroke and a link card" />
 </Frame>
 
-## Adding things
+## Building the board
 
-- **Drop or paste** images anywhere.
-- **Add note**, **Add text**, freehand draw, and paste links as link cards.
-- **Group** items (G); hold Shift while resizing a group to scale its contents.
+- **Add images:** drag files onto the board or paste images from the clipboard anywhere.
+- **Annotate and organize:** use **Add note**, **Add text** and freehand drawing to leave direction for yourself or teammates, or paste URLs to turn them into link cards.
+- **Group items:** select items and press **G** to group them. Hold **Shift** while resizing a group to scale everything inside proportionally.
 
-## Generating from an image
+Canvases save automatically as you work.
 
-Select an image and the panel under it offers:
+## Generating from images on the board
 
-- **Edit:** write the change, set the aspect ratio, optionally **Draw mask** or **Draw on image**, and press **Generate**.
-- **Upscale:** a creative upscale with amount, creativity and an optional prompt.
-- **Combine into a new image:** select several images, drag to set their order, and describe how to combine them.
+Select an image on the board to open the generation panel underneath it:
 
-The result appears as a new image beside the source. Jobs also land in the target project you pick on the right.
+- **Edit:** write an instruction, choose an aspect ratio, optionally use **Draw mask** or **Draw on image**, and press **Generate**.
+- **Upscale:** run a creative upscale with scale ratio, creativity and an optional prompt.
+- **Combine into a new image:** select multiple images at once, drag them into the order you want, and describe how to bring them together.
 
-<Frame caption="The generation panel on a selected image">
+Each generated image appears on the board next to its source so you can compare results immediately. Every job also saves into the **target project** chosen on the right side of the workspace.
+
+<Frame caption="The generation panel below a selected image, offering Edit Image and Creative Upscaler">
   <img src="/images/project-dream/pd_canvas_generate.webp" alt="A selected image on the canvas with the panel below it: Edit Image / Creative Upscaler tabs, the instruction prompt, Prompt examples, model and aspect ratio, Refine to 4K and Generate with cost" />
 </Frame>
 
-## Working together
+## Collaborating with a team
 
-Choose **Share with team** on a canvas and teammates can open and edit it. Changes sync live and you see everyone's cursor with their name. Private canvases are only visible to you.
+Private canvases are visible only to you. Choose **Share with team** to let teammates open and edit the same board simultaneously. Edits sync live and each person's cursor appears with their name so you can follow where everyone is working.
 
-<Frame caption="Live collaboration">
+<Frame caption="Live collaboration on a shared canvas, with teammate cursors labelled by name">
   <img src="/images/project-dream/pd_canvas_collab.webp" alt="Shared canvas with two teammate cursors labelled with their names moving across the board" />
 </Frame>
 
-## Shortcuts
+## Keyboard shortcuts
 
-| | |
+| Shortcut | Action |
 |---|---|
-| V / H | Select / pan |
-| N / T | Note / text |
-| P | Freehand draw |
-| G | Group |
-| Arrows (Shift) | Nudge 1 px (10 px) |
-| Double-click an image | Open in viewer |
+| **V** / **H** | Select tool / pan tool |
+| **N** / **T** | Add sticky note / add text |
+| **P** | Freehand draw |
+| **G** | Group selected items |
+| **Arrow keys** (**Shift + Arrows**) | Nudge selection by 1 px (or 10 px with Shift) |
+| **Double-click an image** | Open the image in the full-screen viewer |
 
-Canvases save automatically. Canvas needs a screen at least 1024 px wide.
+<Info>
+Canvas requires a viewport at least 1024 px wide.
+</Info>

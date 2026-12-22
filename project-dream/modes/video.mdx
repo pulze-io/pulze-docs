@@ -1,61 +1,62 @@
 ---
 title: "Video"
-description: "Animate stills, upscale footage to 4K, and restyle existing videos."
+description: "Animate stills, upscale footage to 4K, and restyle existing videos in Project Dream."
+keywords: ['Animate Image', 'image to video', 'Video Upscale', 'Edit Video', 'Kling', 'Veo', 'Seedance', 'TopazLabs Video AI']
 ---
 
-Three modes live in the **Video** group of the rail.
+Three video modes sit under **Video** on the left rail: **Animate Image** creates clips from text or stills, **Video Upscale** enlarges and smooths existing footage, and **Edit Video** restyles or alters a clip you already have.
 
 ## Animate Image
 
-Turn a still into a clip, or make a clip from text alone. Default model: Seedance 2.0 Fast. Others include Kling 3.0, Veo 3.1, Seedance 2.5, Runway Gen-4.5, Hailuo and Wan.
+Animate Image turns one or more stills into a video clip, or generates a clip from text alone. **Seedance 2.0 Fast** is the default model; others include **Kling 3.0**, **Veo 3.1**, **Seedance 2.5**, **Runway Gen-4.5**, **Hailuo** and **Wan**.
 
-The model picker's **Filter by mode** decides the inputs:
+Use **Filter by mode** in the model picker to narrow the list to models that accept the inputs you want to work with:
 
-| Mode | Inputs |
+| Input mode | What you provide |
 |---|---|
-| **Text to video** | Prompt only |
-| **Image to video** | A start frame |
-| **First & Last frames** | Start and end frame; the clip travels between them. **Swap** flips them. |
-| **Reference Images** | Up to 6 images of people, products or places to feature |
+| **Text to video** | A prompt alone, with no source image. |
+| **Image to video** | A single start frame that the clip animates from. |
+| **First & Last frames** | Both a start frame and an end frame; the model bridges the motion between them. Press **Swap** to reverse the two frames. |
+| **Reference Images** | Up to 6 images of people, products or spaces to carry consistently through the clip. |
 
-<Frame caption="First & Last frames in Animate Image">
+<Frame caption="First & Last frames in Animate Image, bridging two shots of a forest cabin">
   <img src="/images/project-dream/pd_video_first_last.webp" alt="Animate Image with a prompt 'Slow dolly from the garden towards the front door', Describe video from first & last frame, and two forest cabin shots as Start frame and End frame with a Swap button" />
 </Frame>
 
 | Setting | What it does |
 |---|---|
-| **Aspect ratio** | Taken from the image in image modes. |
-| **Resolution** | e.g. 720p / 1080p. Affects the price. |
-| **Clip length** | Seconds. |
-| **Audio** | Native sound, on models that support it. |
-| **Draft (480p preview)** | Cheap preview. Happy with it? **Finalize in 1080p** renders the same shot in full quality. |
+| **Aspect ratio** | Inherited automatically from the input image in image modes; selectable in Text to video. |
+| **Resolution** | Output resolution such as 720p or 1080p. Higher resolutions cost more credits per second. |
+| **Clip length** | Duration of the generated clip, in seconds. |
+| **Audio** | Generates native synchronized sound on models that support it. |
+| **Draft (480p preview)** | Renders a lower-cost preview so you can check camera motion first. Once you like the shot, press **Finalize in 1080p** to render the same clip at full quality. |
 
-**Describe video from input image** writes a camera-aware prompt from your frames.
+Press **Describe video from input image** to have Project Dream write a camera-aware motion prompt based on your frames.
 
-**Cost:** credits **per second** of video; the rate depends on model, resolution and audio. The picker shows the rate and typical render time.
+**Cost.** Video generation is billed in credits per second of output, with the rate determined by the model, resolution and whether native audio is enabled. The model picker lists both the per-second rate and the typical render time.
 
 ## Video Upscale
 
-Upscale a video to 4K, double its frame rate, or slow it down.
+Video Upscale enlarges footage up to 4K, doubles frame rates through interpolation, or stretches clips into slow motion.
 
-- **Input:** MP4, up to 50 MB. Dream shows its size, length and frame rate.
-- **Models:** TopazLabs Video AI (default, with presets such as Starlight and Astra), Magnific Creative / Precision, FLUX Video Upscale, FlashVSR.
-- **Settings:** **Upscale ratio**, **Frame interpolation**, **Slowmo** (keeps the frame rate, stretches the duration), **Creativity**, **Sharpness**.
-- **Cost:** per second of video.
+- **Input:** an MP4 file up to 50 MB. Once loaded, Project Dream displays its resolution, duration and frame rate.
+- **Models:** **TopazLabs Video AI** is the default (with presets such as **Starlight** and **Astra**). Other options include **Magnific Creative**, **Magnific Precision**, **FLUX Video Upscale** and **FlashVSR**.
+- **Settings:** **Upscale ratio**, **Frame interpolation**, **Slowmo** (keeps the frame rate constant while stretching the duration), **Creativity** and **Sharpness**.
+- **Cost:** billed per second of video.
 
 ## Edit Video
 
-Restyle or change an existing video: new season, new materials, new lighting, add a character.
+Edit Video restyles or alters an existing clip: change the season, swap materials, shift the lighting or introduce a character while following the original camera movement.
 
-- **Input video:** up to 1920 px wide (larger videos are scaled down).
-- Depending on the model, also a **Re-styled first frame** (edit frame one with [Edit Image](/project-dream/modes/edit-image) first, and the whole clip follows), **Reference Images**, and a prompt.
-- **Models:** Seedance 2.0 (default), Runway Aleph 2, Kling o3, Luma Ray, Gemini Omni Flash and more.
-- **Cost:** per second of the source video.
+- **Input video:** up to 1920 px wide; larger videos are scaled down automatically.
+- **Additional inputs:** depending on the model, you can supply a **Re-styled first frame** (edit the opening frame in [Edit Image](/project-dream/modes/edit-image) first so the rest of the clip matches its look), **Reference Images** and a prompt.
+- **Models:** **Seedance 2.0** is the default, alongside **Runway Aleph 2**, **Kling o3**, **Luma Ray**, **Gemini Omni Flash** and others.
+- **Cost:** billed per second of the source video.
 
-<Frame caption="Edit Video: a summer clip made winter">
+<Frame caption="Edit Video turning a summer aerial clip into a snowy winter dusk">
   <img src="/images/project-dream/pd_video_edit_restyle.webp" alt="Two frames: a summer drone shot of a canal-side neighbourhood, and the same shot from the edited video in snowy winter dusk" />
 </Frame>
 
 <Tip>
-A video's **Send last frame to video input** starts the next clip where this one ended, for longer sequences.
+To build longer sequences out of shorter clips, choose **Send last frame to video input** on a finished video so the next clip starts where the previous one ended.
 </Tip>

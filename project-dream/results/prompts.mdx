@@ -1,41 +1,46 @@
 ---
 title: "Prompts"
-description: "Write prompts that work, and let Dream help: enhance, describe, examples and prompt review."
+description: "Match your prompt style to the model, use Dream's built-in prompt helpers, and read prompt reviews on finished jobs."
+keywords: ['Project Dream prompts', 'instruction style prompt', 'descriptive style prompt', 'Enhance prompt', 'Describe input image', 'prompt review']
 ---
 
-## Two kinds of prompt
+Different AI models respond to different ways of phrasing a request. Getting the style right for the chosen model does more for output quality than writing longer paragraphs.
 
-Models want one of two styles, and the prompt block tells you which with a chip:
+## Two prompt styles
 
-| Style | Used by | Example |
+Every model expects either an **instruction** or a **description**, and a chip inside the prompt block tells you which one the active model prefers:
+
+| Style | Where it is used | Example |
 |---|---|---|
-| **Instruction style** | Edit Image, most edit models | *Replace the carpet with oak floorboards.* |
-| **Descriptive style** | Text to Image, Image to Image, most video models | *A bright Scandinavian living room, oak floor, soft morning light.* |
+| **Instruction style** | Edit Image and most editing models | *Replace the carpet with oak floorboards.* |
+| **Descriptive style** | Text to Image, Image to Image and most video models | *A bright Scandinavian living room, oak floor, soft morning light.* |
 
-Keep Edit Image instructions short (about 10–140 characters) and name what should stay the same.
+For **Edit Image**, keep instructions concise (roughly 10 to 140 characters) and state explicitly what should stay unchanged.
 
-## Helpers in the prompt block
+## Built-in prompt helpers
 
-<Frame caption="The prompt block and its tools">
+Four tools sit inside the prompt block so you do not have to write every prompt from scratch:
+
+<Frame caption="The prompt block: style chip, Enhance prompt, Describe input image and Prompt examples">
   <img src="/images/project-dream/pd_prompts_block.webp" alt="Prompt block with callouts: 1 Instruction style chip, 2 Enhance prompt, 3 Describe input image, 4 Prompt examples" />
 </Frame>
 
-- **Enhance prompt** rewrites your prompt with AI and shows a suggestion to **Apply**. Turn on *Auto-apply* to skip the step.
-- **Describe input image** (**Ctrl + ↑**) writes a prompt from your input image.
-- **Prompt examples** opens clickable building blocks for the current mode.
-- **Prompt history** searches everything you've written before.
+- **Enhance prompt:** rewrites your draft with AI and shows a suggestion you can accept with **Apply**. Enable **Auto-apply** in [Settings](/project-dream/account/settings) if you want enhanced prompts applied automatically.
+- **Describe input image** (**Ctrl + ↑**): inspects the loaded input image and drafts a prompt from it.
+- **Prompt examples:** opens clickable building blocks tailored to the active mode.
+- **Prompt history:** searches prompts you have written in earlier jobs.
 
 ## Prompt review
 
-After a job runs, Dream checks your prompt against what the model likes. If it can help, the job card shows **How to improve this prompt?**, sometimes with a **Suggested prompt** you can load with **Use this prompt**. A common tip: *"This model wants an instruction, not a description"*.
+After a job finishes, Project Dream checks your prompt against what that specific model responds to well. When it sees room for improvement, the job card displays **How to improve this prompt?**, often accompanied by a **Suggested prompt** you can load straight into the composer with **Use this prompt**. A frequent catch is writing a full scene description for an edit model that expects a direct instruction.
 
-<Frame caption="A prompt review on a job card">
+<Frame caption="An expanded prompt review on a job card, with a suggested rewrite">
   <img src="/images/project-dream/pd_prompts_review.webp" alt="Job card with an expanded 'How to improve this prompt?' box: a tip to name the light and viewpoint, a suggested prompt, and Use this prompt" />
 </Frame>
 
-## Writing for architecture
+## Writing for architecture and 3D
 
-- **Lock the design.** "Keep the architecture, camera and proportions exactly the same."
-- **Name materials and light.** "Board-formed concrete, overcast sky, soft shadows" beats "make it nice".
-- **Add life in its own step.** People, cars and planting are easier as a second edit.
-- **Iterate.** Generate 2–4, rate the best, and **Copy to input** to refine it.
+- **Lock the geometry.** Include *"keep the architecture, camera and proportions exactly the same"* whenever the structure comes from a 3D model and must not drift.
+- **Name materials and lighting.** Specific phrases such as *"board-formed concrete, overcast sky, soft shadows"* steer the model far more reliably than vague requests like *"make it look nicer"*.
+- **Separate major additions into a second pass.** Establishing materials and lighting first, then adding people, cars or planting in a follow-up edit, gives cleaner control over both steps.
+- **Iterate from the best variation.** Generate 2 to 4 results, rate the strongest one, and use **Copy to input** to refine from there instead of starting over.

@@ -1,44 +1,53 @@
 ---
 title: "Your First Dream"
 sidebarTitle: "Quick start"
-description: "Turn a viewport or render into a photoreal image, then upscale it."
+description: "Turn a work-in-progress viewport or clay render into a photoreal image, then send it straight to the Creative Upscaler."
+keywords: ['Project Dream quick start', 'viewport to photoreal', 'first AI render', 'Edit Image walkthrough']
 ---
 
-This walkthrough takes a work-in-progress view and turns it into a finished image.
+## What you need
+
+- A [Pulze account](https://dream.pulze.io) with credits or an active 7-day free trial.
+- A viewport screenshot, clay render, or work-in-progress image. If you installed the [desktop app](/project-dream/getting-started/installation), you can pull the viewport straight out of your 3D software instead.
+
+## Turn a viewport into a finished image
 
 <Steps>
-  <Step title="Pick Edit Image">
-    On the left rail, open **Image** and choose **Edit Image**. The default model, Nano Banana 2, is a good start.
+  <Step title="Choose Edit Image">
+    On the left rail, open **Image** and choose **Edit Image**. Leave the default model (**Nano Banana 2**) selected; it handles architectural viewports reliably without extra setup.
   </Step>
   <Step title="Add your image">
-    Drop a screenshot or render into the input, paste it with **Ctrl + V**, or, in the desktop app, click the **Viewport** chip under **Plugin connections**.
+    Drop your image into the input block or paste it with **Ctrl + V**. In the desktop app with a 3D scene open, switch the input to **Connections** and press the **Viewport** chip under **Plugin connections**.
   </Step>
-  <Step title="Say what you want">
-    Write a short instruction, for example: *Make this a photorealistic render, late afternoon sun, keep the architecture exactly the same.*
+  <Step title="Write the instruction">
+    Describe the change you want in plain words, and state what must stay intact, for example: *Make this a photorealistic render, late afternoon sun, keep the architecture exactly the same.*
   </Step>
   <Step title="Press Dream">
-    Check the cost on the button and press **Dream** (or **Ctrl + Enter**). The job appears in your feed and fills in when it's done.
+    Check the credit cost shown on the **Dream** button, then press **Dream** (or **Ctrl + Enter**). The job appears in your feed right away and fills in as soon as it finishes.
   </Step>
-  <Step title="Keep going">
-    On the result, open **Send result to** → **Creative upscale** to enlarge it, or **Animate Image** to make a clip.
+  <Step title="Send the result to the next step">
+    Open the finished image, press **Send result to**, and choose **Creative upscale** to enlarge it with sharper detail, or **Animate Image** to turn the still into a short clip.
   </Step>
 </Steps>
 
-<Frame caption="Before and after: a clay viewport and its Edit Image result">
+<Frame caption="A clay 3ds Max viewport and its Edit Image result">
   <img src="/images/project-dream/pd_quickstart_before_after.webp" alt="Split image: a grey clay 3ds Max viewport of a living room on the left, and the photoreal Edit Image result with late afternoon sun on the right, same layout" />
 </Frame>
 
-<Frame caption="A finished result in the viewer, with Send result to open">
+<Frame caption="A finished result in the viewer with the Send result to menu open">
   <img src="/images/project-dream/pd_quickstart_job_card.webp" alt="Viewer on an Edit Image result with the Send result to menu open: Continue in Dream (Image to image, Enhance characters, Simple upscale, Creative upscale, Animate Image, Edit image, Image to 3D Model) and Send to app (canvas, graph)" />
 </Frame>
 
-## Tips for good results
+## Getting better results
 
-- **Say what must stay.** "Keep the architecture and camera exactly the same" stops the model from redesigning your building.
-- **One change at a time.** Chain edits instead of cramming five into one prompt.
-- **Generate a few.** Set results to 2 or 4 and pick the best one.
-- **Read the review.** After a job runs, Dream may suggest a better prompt. See [Prompts](/project-dream/results/prompts).
+- **State what must not change.** Adding *"keep the architecture and camera exactly the same"* stops the model from moving walls, resizing windows or reframing the shot.
+- **Make one change per job.** Chaining two focused edits almost always beats packing five unrelated changes into a single prompt.
+- **Generate more than one option.** Set the result count to 2 or 4 in the Dream dock so you can compare variations and keep the strongest one.
+- **Check the prompt review.** When Project Dream spots a clearer way to phrase your prompt for the chosen model, the job card offers a suggestion you can reuse. See [Prompts](/project-dream/results/prompts).
 
 ## Next steps
 
-Learn the [interface](/project-dream/getting-started/interface), then read about [Edit Image](/project-dream/modes/edit-image) and the [Creative Upscaler](/project-dream/modes/creative-upscaler).
+- [The interface](/project-dream/getting-started/interface): a full tour of the workspace
+- [Edit Image](/project-dream/modes/edit-image): masks, drawings and multi-image references
+- [Creative Upscaler](/project-dream/modes/creative-upscaler): enlarging renders for delivery
+- [Flow Graph](/project-dream/workflows/flow-graph): automate a chain you run repeatedly

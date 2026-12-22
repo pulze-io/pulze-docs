@@ -1,67 +1,68 @@
 ---
 title: "Edit Image"
-description: "Change an image with plain instructions, steered by masks, drawings and reference images."
+description: "Modify an existing image with plain instructions, steered by reference images, painted masks and drawn annotations."
+keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Nano Banana 2', 'Project Dream']
 ---
 
-Edit Image changes an existing image the way you tell it to: *"Make it winter"*, *"Add a tree in the foreground"*, *"Turn this viewport into a photo"*. It's the most used mode in Dream.
+**Edit Image** changes an existing image according to a plain instruction, such as *"Make it winter"*, *"Add a tree in the foreground"*, or *"Turn this viewport into a photorealistic render, keep the architecture exactly the same."* It is the primary mode for turning work-in-progress viewports into finished visuals and iterating on renders without re-rendering the scene.
 
-<Frame caption="One render, three instructions">
+<Frame caption="One render taken through three instructions in Edit Image">
   <img src="/images/project-dream/pd_edit_examples.webp" alt="A forest house render and three Edit Image results: a snowy winter evening, night with warm interior lights, and a family on the terrace" />
 </Frame>
 
 ## Inputs
 
-- **Images:** 1 to 6, depending on the model. The **first image is the one being edited**; the others are references ("put this chair in the room"). Drag to reorder.
-- **Prompt:** an instruction, at least 7 characters. Short and specific works best.
-- **Describe input image** writes a description of the image for you to start from.
+- **Images:** add 1 to 6 images, depending on what the chosen model accepts. The **first image is always the one being edited**; any additional images act as references (for example, *"put this chair into the living room"*). Drag thumbnails to change their order.
+- **Prompt:** write an instruction of at least 7 characters. Short, direct instructions that name both the change and what must remain untouched work best.
+- **Describe input image:** generates a starting description directly from your input image so you do not have to write one from scratch.
 
 ## Settings
 
 | Setting | What it does |
 |---|---|
-| **Model** | Default Nano Banana 2. Models tagged *Supports masking* can take a mask. |
-| **Aspect ratio** | *Auto* keeps the input's shape. Set it when you combine several images. |
-| **Upscale result to 4K** | A 2× upscale after the edit. Costs more. |
-| **Layer decomposition** | Splits the result into editable layers (some models). |
-| **Fast mode** | Skips prompt optimization. Same price. |
-| **Auto-pad image** | Pads the image to a ratio the model supports. |
+| **Model** | Defaults to **Nano Banana 2**. Models tagged **Supports masking** accept a painted mask. |
+| **Aspect ratio** | **Auto** preserves the shape of the input image. Pick a specific ratio when combining several reference images of different shapes. |
+| **Upscale result to 4K** | Runs a 2× upscale after the edit finishes. Increases the credit cost. |
+| **Layer decomposition** | Splits the finished result into separate editable layers, on models that support it. |
+| **Fast mode** | Skips prompt optimization to run quicker, at the same credit price. |
+| **Auto-pad image** | Pads the input to an aspect ratio the chosen model supports. |
 
 ## Mask: only change this region
 
-Paint where the edit may happen. Everything outside stays pixel-identical. Dream crops the masked area, edits only that, and pastes it back, so small regions get more detail.
+A mask tells Project Dream where the edit is allowed to happen; everything outside the mask stays pixel-identical to the source image. Because Project Dream crops around the masked area, edits that crop on its own, and pastes the result back, small regions receive significantly more detail than an edit over the full frame.
 
 <Steps>
-  <Step title="Open the Mask block">
-    Press **Draw mask** (or **Browse mask image** for a mask you made elsewhere).
+  <Step title="Open the mask editor">
+    In the **Mask** block, press **Draw mask**, or press **Browse mask image** to load a mask you prepared in another application.
   </Step>
-  <Step title="Paint">
-    Paint over what may change. **Erase** with Alt, change the **Brush size**, **Invert mask** to flip it.
+  <Step title="Paint the area to change">
+    Brush over the region the edit should affect. Hold **Alt** to erase, adjust **Brush size** as needed, or press **Invert mask** to flip the selection.
   </Step>
-  <Step title="Save mask">
-    The block shows the mask over your image. Write the instruction and press **Dream**.
+  <Step title="Save and run">
+    Press **Save mask**. The composer displays the mask overlaid on your input image. Write your instruction and press **Dream**.
   </Step>
 </Steps>
 
-<Frame caption="The mask editor">
+<Frame caption="The mask editor with the sofa masked for replacement">
   <img src="/images/project-dream/pd_edit_mask_editor.webp" alt="Inpaint mask editor over a loft living room with the leather sofa painted in orange, brush and eraser tools, brush size and feather sliders, 9.8% masked and Save mask" />
 </Frame>
 
 <Note>
-Only models tagged *Supports masking* take a mask. With a mask, the aspect ratio is fixed to *Auto*, and Auto-pad and Layer decomposition are off.
+Only models tagged **Supports masking** accept a mask. While a mask is active, **Aspect ratio** is locked to **Auto**, and **Auto-pad image** and **Layer decomposition** are turned off.
 </Note>
 
 ## Draw and annotate
 
-Draw shapes and short notes on the image to show *what* goes *where*: circle a spot and write "hat", draw a rectangle labelled "window here". Your drawing is baked onto the image before it's sent, and works with every model.
+When an instruction needs spatial precision, **Draw and annotate** lets you sketch shapes and short labels directly on the image to show *what* goes *where*: circle a corner and label it *"floor lamp"*, or draw a box labelled *"woman in a camel coat"*. Project Dream bakes the annotations onto the image before sending it, so this works with every model, including models that do not support masking.
 
-- Draw freehand or with rectangles; select a shape to move, resize, name or delete it.
-- **Crop region** edits only the drawn area, like a mask. It's off when you've painted a mask (the mask wins).
-- You can use a mask and a drawing together.
+- Draw freehand strokes or rectangles, then select any shape to move, resize, rename or delete it.
+- Turning on **Crop region** limits the edit to the drawn area, similar to a mask. If you have also painted a mask, the mask takes precedence and **Crop region** is turned off.
+- You can combine a mask and drawn annotations in the same job.
 
-<Frame caption="Draw and annotate: the drawing and the result">
+<Frame caption="Draw and annotate: the labelled box on the input and the resulting edit">
   <img src="/images/project-dream/pd_edit_draw_annotate.webp" alt="Left: a hotel lobby with a red box at the reception labelled 'woman in a camel coat'. Right: the result with a woman in a camel coat standing in that spot" />
 </Frame>
 
 ## Cost
 
-A fixed price per image for the chosen model, times the number of results. **Upscale result to 4K** raises it. Edit Image always costs credits.
+Edit Image always costs credits, priced at a fixed rate per image for the selected model multiplied by the number of results. Turning on **Upscale result to 4K** increases the cost. See [Credits and licenses](/project-dream/account/credits-and-licenses).

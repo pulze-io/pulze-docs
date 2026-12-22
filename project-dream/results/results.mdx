@@ -1,61 +1,66 @@
 ---
 title: "Working with Results"
 sidebarTitle: "Results"
-description: "The job feed, job cards, the viewer, and everything you can do with a result."
+description: "Navigate the job feed, inspect job cards, handle failed jobs, compare before and after in the viewer, and send results onward."
+keywords: ['Project Dream results', 'job feed', 'job card', 'before after compare', 'retry refund job', 'artifacts']
 ---
+
+Every time you press **Dream**, Project Dream creates a job card in the active project so you can track progress, compare variations and send finished outputs into the next mode without losing the inputs that produced them.
 
 ## The job feed
 
-Every job appears as a card the moment you press Dream, grouped by day. Switch between **Grid view**, **List view** and **Compact view**, and make tiles larger or smaller.
+Jobs appear in the feed immediately, newest first, grouped by day. Switch the layout between **Grid view**, **List view** and **Compact view**, and scale the tile size up or down to match how closely you want to review thumbnails.
 
-- **Search prompts** with **/**.
-- **Filters:** job type, rating, *With notes*, *Unseen jobs*.
-- **Select** jobs with their checkbox (Shift-click for a range), then **Delete**.
+- **Search prompts:** press **/** to filter jobs by the text of their prompts.
+- **Filter:** narrow the feed by job type, rating, **With notes** or **Unseen jobs**.
+- **Bulk select:** tick a job's checkbox (or Shift-click across a range) to select several jobs at once, then press **Delete** to remove them.
 
-<Frame caption="The feed in grid view with the filter panel open">
+<Frame caption="The job feed in grid view with the Filters panel open">
   <img src="/images/project-dream/pd_results_feed.webp" alt="Job feed in grid view with the Filters panel open: Job type (All, Text to Image, Creative Upscaler), Rating, and Show only With notes / Unseen jobs" />
 </Frame>
 
 ## The job card
 
-<Frame caption="A job card">
+Each card holds the result thumbnails alongside the prompt, model, rating and actions for that run.
+
+<Frame caption="A finished Text to Image job card">
   <img src="/images/project-dream/pd_results_job_card.webp" alt="A finished Text to Image job card with callouts: 1 results, 2 prompt, 3 model and details, 4 rating, 5 status, 6 job menu" />
 </Frame>
 
-- **Status** while it runs: Pending, Queued, Running, Saving, then Completed or Failed.
-- **Rating** from *Something is off* to *Awesome*. Filter by it later.
-- **Add a note** to remember why you liked it.
-- **Use prompt in input** / **Copy to input** reloads the prompt or all the inputs into the composer, to tweak and run again.
-- **View job details:** resolution, times, credits used.
-- **Prompt review:** tips on how to write the prompt better. See [Prompts](/project-dream/results/prompts).
+- **Status:** tracks the job through **Pending**, **Queued**, **Running** and **Saving** until it reaches **Completed** or **Failed**.
+- **Rating:** score a job from **Something is off** to **Awesome** so you can filter back to the strongest candidates later.
+- **Add a note:** attach a short reminder explaining why a variation worked or what needs another pass.
+- **Use prompt in input** and **Copy to input:** reload either the prompt alone or the entire input setup into the composer so you can adjust settings and run again.
+- **View job details:** inspect exact output resolution, render times and credits spent.
+- **Prompt review:** when Project Dream spots a better phrasing for the chosen model, it offers concrete suggestions right on the card. See [Prompts](/project-dream/results/prompts).
 
 ### Failed jobs
 
-A failed job shows its error, a free **Retry**, and **Refund**, which deletes the job and returns its credits.
+When a job fails, its card displays the error message along with two actions: **Retry** runs the job again at no extra cost, and **Refund** deletes the job and returns its credits to your balance.
 
 ## Result actions
 
-Hover or open a result for its actions:
+Hover over a result thumbnail or open it in the viewer to reach its actions:
 
-| Action | |
+| Action | What it does |
 |---|---|
-| **Download image** | PNG (uncompressed) or JPG (90%) |
-| **Copy image to clipboard** / **Copy Image URL** | |
-| **Send result to** | Edit image, Creative upscale, Simple upscale, Enhance characters, Animate Image, Image to 3D Model, Create variations… |
-| **Send to canvas** / **Send to graph** | Continue on a [Canvas](/project-dream/workflows/canvas) or in a [Flow Graph](/project-dream/workflows/flow-graph) |
-| **Send to Photoshop** | Places the image in the open document (desktop app + Photoshop plugin) |
-| **Add to public showcase** | Share it in the [Showcase](/project-dream/results/showcase) |
+| **Download image** | Saves the image as uncompressed PNG or 90% JPG. |
+| **Copy image to clipboard** / **Copy Image URL** | Copies either the image pixels or a direct link to the result. |
+| **Send result to** | Loads the output straight into **Edit image**, **Creative upscale**, **Simple upscale**, **Enhance characters**, **Animate Image**, **Image to 3D Model** or **Create variations**. |
+| **Send to canvas** / **Send to graph** | Drops the result onto a [Canvas](/project-dream/workflows/canvas) or into a [Flow Graph](/project-dream/workflows/flow-graph). |
+| **Send to Photoshop** | Places the result directly into the active Photoshop document (requires the desktop app and the Photoshop plugin). |
+| **Add to public showcase** | Publishes the result to the community [Showcase](/project-dream/results/showcase). |
 
-Videos add **Send last frame to video input**, **Upscale video** and **Edit video**. 3D results open in a viewer with **Download model**.
+Video results add **Send last frame to video input**, **Upscale video** and **Edit video**. 3D results open in an interactive 3D viewer with **Download model**.
 
 ## The viewer
 
-Click a result to open it full screen. Step through results with the arrow keys, see the inputs and settings with **Show details**, and **Compare with this input** to slide between before and after. The **Inspector** lets you zoom in to check detail.
+Click any result to open it full screen. Step between results with the arrow keys, toggle **Show details** to inspect the exact inputs, model and settings, and choose **Compare with this input** to drag a before-and-after divider across the image. Switch on the **Inspector** to zoom in closely on fine material and edge detail.
 
-<Frame caption="The viewer in compare mode">
+<Frame caption="The full-screen viewer in comparison mode, with job details on the left">
   <img src="/images/project-dream/pd_results_viewer_compare.webp" alt="Full-screen viewer in Comparison mode: a split slider between the night edit and the original aerial, the details panel with model, prompt and inputs on the left" />
 </Frame>
 
 ## Artifacts
 
-Masked and drawn edits keep their in-between steps, such as the mask crop or the raw output before it was pasted back. **Show artifacts** on the card shows them. Useful when a masked edit looks off.
+Masked edits and drawn annotations retain their intermediate outputs, including the cropped mask region and the raw generated patch before it was composited back onto the original image. Choose **Show artifacts** on the job card to inspect them when a masked edit blends unexpectedly or looks slightly off.

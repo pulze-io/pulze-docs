@@ -1,44 +1,46 @@
 ---
 title: "Claude Connector"
-description: "Generate, edit, upscale and animate images with Project Dream from a Claude chat."
+description: "Connect Claude to Project Dream over MCP to generate, edit, upscale and animate images directly from a chat."
+keywords: ['Project Dream Claude', 'Dream MCP', 'Claude connector', 'dream-mcp.pulze.io', 'AI rendering Claude']
 ---
 
-The Project Dream connector lets Claude use Dream for you. Ask in plain words, like *"Make this render look like a winter evening and upscale it 2×"*, and Claude picks the model, tells you the price, runs the job and shows the result in the chat.
+The Project Dream connector exposes Project Dream to Claude over the **Model Context Protocol (MCP)**. Ask in plain language, for example *"Make this render look like a winter evening and upscale it 2×"*, and Claude selects an appropriate model, checks the credit price, runs the job and displays the finished result inside the conversation.
 
-<Frame caption="Dream inside a Claude chat">
+<Frame caption="Running an Edit Image job on Nano Banana 2 directly inside a Claude chat">
   <img src="/images/project-dream/pd_claude_chat.webp" alt="Claude chat: the user attaches a forest house render and asks Project Dream for a snowy winter evening; Claude reports the Edit Image job on Nano Banana 2 for 13 credits and shows the winter result inline" />
 </Frame>
 
-## Add it to Claude
+## Connecting to Claude
 
 <Steps>
-  <Step title="Add the connector">
-    In Claude (claude.ai or Claude Desktop), open **Settings → Connectors → Add custom connector** and paste:
+  <Step title="Add the custom connector">
+    In Claude (on [claude.ai](https://claude.ai) or in Claude Desktop), open **Settings → Connectors → Add custom connector** and enter:
 
-    ```
+    ```text
     https://dream-mcp.pulze.io
     ```
-    Or use the **Add to Claude** button in Dream's [Settings](/project-dream/account/settings) → MCP.
+
+    Alternatively, press **Add to Claude** under **Settings → MCP** inside Project Dream.
   </Step>
-  <Step title="Sign in with Pulze">
-    Sign in with your existing Project Dream account and allow access.
+  <Step title="Sign in with your Pulze account">
+    When Claude prompts you to authenticate, sign in with your existing Project Dream account and grant access.
   </Step>
-  <Step title="Just ask">
-    Start a chat and ask for an image.
+  <Step title="Run a request">
+    Open a chat and ask Claude to generate, edit, upscale or animate an image using Project Dream.
   </Step>
 </Steps>
 
-On Team and Enterprise plans, an owner adds the connector once under **Organization settings → Connectors**, then members press **Connect**.
+On Claude Team and Enterprise plans, an organization owner adds the connector once under **Organization settings → Connectors**, after which individual members press **Connect** to link their own Pulze accounts.
 
 ## What Claude can do
 
-- **Generate** images from text, **edit** images, **upscale** them and make **videos**.
-- **List models**, **estimate costs** and check your **credit balance** (free).
-- Manage jobs: check, wait, cancel, retry, delete.
+- **Create and transform:** generate images from text, edit existing images, run upscales and generate video clips.
+- **Inspect models and pricing:** list available models, estimate job costs and check your current credit balance at no cost.
+- **Manage jobs:** check job status, wait for completion, cancel, retry or delete jobs.
 
-## Good to know
+## What to keep in mind
 
-- You need an existing Project Dream account. Sign up in the app first.
-- Jobs land in your **Playground** project and use your **personal credits**, like any other job.
-- Files you attach in the chat don't reach Dream. Claude gives you an **upload link** to drop the image into instead.
-- Claude tells you the price before anything expensive, like video.
+- **Existing account required.** Sign up inside Project Dream first; the connector authenticates existing accounts rather than creating new ones.
+- **Projects and billing.** Jobs submitted through Claude always land in your **Playground** project and draw from your **personal credit balance**, using the same pricing as the app.
+- **Sending source images.** Files attached directly to a Claude chat are not passed through to Project Dream. When an edit, upscale or animation needs an input image, Claude gives you an **upload link** where you drop the file instead.
+- **Cost checks.** Before starting expensive jobs such as video generation, Claude reports the estimated credit price first.

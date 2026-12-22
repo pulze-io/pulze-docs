@@ -1,57 +1,72 @@
 ---
 title: "Installation"
-description: "Use Project Dream in the browser, or install the desktop app and plugins to connect your 3D apps and Photoshop."
+description: "Use Project Dream in the browser at dream.pulze.io, or install the Windows desktop app and host plugins to connect your 3D applications and Photoshop."
+keywords: ['install Project Dream', 'Project Dream desktop app', 'Project Dream plugins', 'Project Dream web app', 'Project Dream supported apps']
 ---
 
-## Web or desktop?
+Project Dream runs in two places: in any browser at [dream.pulze.io](https://dream.pulze.io), and as a Windows desktop app. Both give you the same modes, models, Flow Graph and Canvas. The desktop app adds one thing the browser cannot do: it talks directly to your 3D software and Photoshop so you can pull viewports, frame buffers and selections straight into an input.
 
-| | Web app | Desktop app |
+## Web app or desktop app
+
+| Capability | Web app | Desktop app |
 |---|---|---|
-| Where | [dream.pulze.io](https://dream.pulze.io) | Windows 10/11 |
-| All modes, Flow Graph, Canvas | ✓ | ✓ |
-| Fetch the viewport / VFB from 3D apps | – | ✓ |
-| Fetch the document or selection from Photoshop | – | ✓ |
-| Phones and tablets | ✓ | – |
+| Platform | Any browser, including macOS, phones and tablets | Windows 10 and 11 |
+| All modes, Flow Graph and Canvas | Yes | Yes |
+| Fetch viewport or VFB from 3D apps | No | Yes |
+| Fetch document or selection from Photoshop | No | Yes |
+| Send results back to Photoshop | No | Yes |
 
-Start in the browser. Install the desktop app when you want to pull images straight from your 3D software.
+Start in the browser if you want to try Project Dream immediately or you work on macOS. Install the desktop app on Windows once you want to pull images directly out of your 3D software.
 
 ## Install the desktop app
 
+Close any supported 3D applications and Photoshop before running the installer. An open application locks its plugin files, which stops the installer from placing the plugin inside it.
+
 <Steps>
-  <Step title="Download">
-    Press **Download App** in the web app's header, or get the installer from [pulze.io](https://www.pulze.io/products/project-dream).
+  <Step title="Download the installer">
+    Press **Download App** in the web app's header, or download the Windows installer from [pulze.io](https://www.pulze.io/products/project-dream).
   </Step>
-  <Step title="Pick your apps">
-    Close your 3D apps and run the installer. It finds the supported apps on your computer. Make sure the ones you use are ticked, and it installs a Project Dream plugin into each.
+  <Step title="Choose your applications">
+    Run the installer. It scans your computer for supported applications and lists the versions it found. Check that every application you want to connect is ticked so the installer adds the Project Dream plugin to each of them.
+
+    <Frame caption="Choosing which host applications receive the Project Dream plugin">
+      <img src="/images/project-dream/pd_install_apps.webp" alt="Project Dream Setup, Choose Components page: a tree of host apps (3ds Max with 2026 ticked, Blender, Cinema 4D, Maya, Photoshop, Revit, Rhino, SketchUp) with Back, Next and Cancel" />
+    </Frame>
   </Step>
   <Step title="Sign in">
-    Start Project Dream and press **Login with browser**. Finish signing in with your Pulze account in the browser tab that opens.
+    Launch Project Dream and press **Login with browser**. Complete sign-in with your Pulze account in the browser tab that opens, then return to the app.
   </Step>
 </Steps>
 
-<Frame caption="The installer's app selection screen">
-  <img src="/images/project-dream/pd_install_apps.webp" alt="Project Dream Setup, Choose Components page: a tree of host apps (3ds Max with 2026 ticked, Blender, Cinema 4D, Maya, Photoshop, Revit, Rhino, SketchUp) with Back, Next and Cancel" />
-</Frame>
-
 <Tip>
-Installed a 3D app after Project Dream? Run the installer again and tick it. See [Plugin not installed](/project-dream/troubleshooting/plugin-not-installed).
+If you install a 3D application after Project Dream, close the application, run the Project Dream installer again and tick it. If the plugin still does not appear, see [Plugin not installed](/project-dream/troubleshooting/plugin-not-installed).
 </Tip>
 
-## Supported apps
+## Supported applications
 
-| App | Versions |
+The desktop installer adds plugins for the following Windows applications:
+
+| Application | Versions |
 |---|---|
-| 3ds Max | 2019–2027 |
-| Maya | 2022–2027 |
-| Revit | 2021–2027 |
-| Rhino | 7, 8 |
-| SketchUp | 2021–2026 |
-| Cinema 4D | 2023–2026 |
-| Blender | 4.0–4.5, 5.0–5.2 |
-| Photoshop | 2023–2026 (24.4 or newer) |
+| 3ds Max | 2019 to 2027 |
+| Maya | 2022 to 2027 |
+| Revit | 2021 to 2027 |
+| Rhino | 7 and 8 |
+| SketchUp | 2021 to 2026 |
+| Cinema 4D | 2023 to 2026 |
+| Blender | 4.0 to 4.5, 5.0 to 5.2 |
+| Photoshop | 2023 to 2026 (24.4 and newer) |
 
-What each plugin does is on the [Plugins](/project-dream/integrations/plugins) page.
+See [3D app plugins](/project-dream/integrations/plugins) and [Photoshop](/project-dream/integrations/photoshop) for what each plugin adds inside its host application.
 
-## Accounts
+## Accounts and free trial
 
-You sign in with a free **Pulze account**; create one from the sign-in screen with **Create an account**. You can also look around as a guest; Dream asks you to log in once you try to generate. New accounts can start a [7-day free trial](/project-dream/account/credits-and-licenses#free-trial).
+Project Dream uses a free **Pulze account**. If you do not have one yet, choose **Create an account** on the sign-in screen. You can browse the app as a guest first; Project Dream asks you to sign in when you press **Dream**.
+
+New accounts can start a [7-day free trial](/project-dream/account/credits-and-licenses#free-trial) with 250 credits to test the modes before subscribing or buying credits.
+
+## Next steps
+
+- [Quick start](/project-dream/getting-started/quick-start): turn your first viewport into a finished image
+- [The interface](/project-dream/getting-started/interface): a tour of the workspace
+- [3D app plugins](/project-dream/integrations/plugins): grabbing viewports and frame buffers
