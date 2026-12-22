@@ -134,7 +134,7 @@ An AI studio for architectural visualization and 3D work. It brings the leading 
 - Claude connector (https://dream-mcp.pulze.io; existing users only, jobs land in the Playground, personal credits): /project-dream/integrations/claude-connector
 
 #### Account
-- Credits & licenses (pricing basis, what's free, refunds, 7-day / 250-credit trial, Pro license seats): /project-dream/account/credits-and-licenses
+- Credits & licenses (pricing basis, Credit summary spending report, what's free, refunds, 7-day / 250-credit trial, Pro license seats): /project-dream/account/credits-and-licenses
 - Teams (team credits and licenses, sharing projects, canvases, Darkroom sessions, graphs, showcase): /project-dream/account/teams
 - Settings (language, privacy / hide 3rd-party models, MCP, app options): /project-dream/account/settings
 

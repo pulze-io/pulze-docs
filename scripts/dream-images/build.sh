@@ -9,6 +9,7 @@
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-composer.mjs --only builder-result,palette --themes dark --out <this dir>/shots/composer-tools)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-materials.mjs --only selected,generate-done --themes dark --out <this dir>/shots/materials)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-references.mjs --only selected,save-chooser --themes dark --out <this dir>/shots/references)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-credits.mjs --only summary --themes dark --out <this dir>/shots/credit-summary)
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${DREAM_REPO:?set DREAM_REPO to your pulze-dream checkout}"
@@ -115,3 +116,7 @@ f library-materials-crop.png  pd_asset_library_materials  1424x1044
 f library-references-crop.png pd_asset_library_references 1424x1044
 f library-generate-crop.png   pd_asset_library_generate   1424x1044
 f library-save-crop.png       pd_asset_library_save       1424x700 --inset 0.6
+
+# ---- Credit summary ----
+c credit-summary/summary.dark.png credit-summary-crop.png 290 268 1980 1268
+f credit-summary-crop.png pd_credit_summary 1424x1044
