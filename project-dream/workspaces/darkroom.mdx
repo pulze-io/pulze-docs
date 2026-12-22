@@ -1,0 +1,135 @@
+---
+title: "Darkroom"
+description: "Refine a single image region by region with AI edits as non-destructive layers, whole-image proposals and a branching version tree."
+keywords: ['Project Dream Darkroom', 'region edit', 'AI edit layers', 'image version history', 'inpainting', 'AI image assistant']
+---
+
+**Darkroom** is a workspace built for refining a single image step by step. Drag a box over any part of the frame, describe the change, and the edit lands on top of the image as a separate layer. You can also prompt the entire frame at once, and every version you keep stays in a branching tree so you can step back or explore an alternative direction at any time.
+
+<Frame caption="A Darkroom session: version tree on the left, canvas in the middle, settings and layers on the right">
+  <img src="/images/project-dream/pd_darkroom_overview.webp" alt="Darkroom with a hotel lobby: the Versions tree on the left, a selected layer around a guest at the reception desk with a 1/2 variant switcher, and Settings, Layers, Variants, Run again, Mask and Crop on the right" />
+</Frame>
+
+<Note>
+Darkroom is in beta, and its Assistant is a preview feature.
+</Note>
+
+## Starting a session
+
+Open **Darkroom** from the header, then choose an image, drop one anywhere onto the page, or paste from the clipboard with **Ctrl + V** (PNG, JPG and WEBP files are supported). To start from a result you already generated, open its menu and choose **Open in Darkroom**.
+
+Every image gets its own session, saved automatically and shown as a tab. Open **Recent sessions** on the Darkroom start page to reopen, rename, share or delete earlier sessions.
+
+## Editing a region
+
+<Steps>
+  <Step title="Draw a region box">
+    Drag across the area you want to change; hold **Shift** to constrain the box to a square. Before you submit, you can reposition the box or resize it with its handles.
+  </Step>
+  <Step title="Describe the change">
+    Write what should change inside the box, such as *"green velvet ottoman in front of the armchair"*. When the selected model accepts references, press **Add reference** to upload an image or pick one from the [Asset library](/project-dream/results/asset-library) to steer style, color or a specific object.
+  </Step>
+  <Step title="Submit the edit">
+    Choose how many variants to generate, check the credit price, and press **Edit region**. You can draw and queue additional boxes while earlier edits are still running.
+  </Step>
+</Steps>
+
+<Frame caption="A region box with its prompt, variant count, Auto-pad hint and Edit region button">
+  <img src="/images/project-dream/pd_darkroom_region.webp" alt="The Edit this region panel beside a dashed selection on the lobby floor, with the prompt 'green velvet ottoman in front of the armchair', variant buttons, an Auto-pad hint and the Edit region button" />
+</Frame>
+
+<Tip>
+Leave a generous margin around an object you are adding or replacing. Giving the model surrounding context helps it match perspective, scale and lighting.
+</Tip>
+
+## Working with layers
+
+Every region edit sits as its own layer above the current version. The base image itself is never overwritten, so hiding or deleting a layer always restores what sat underneath. Select any layer to adjust it:
+
+- **Variants:** step through the variations produced for that layer directly on the image or inside the layers panel.
+- **Run again:** generates additional variants inside the same layer, optionally with an updated prompt or model. Each rerun submits a new job and costs credits.
+- **Mask:** paint over parts of the layer to hide or reveal them, for example keeping a new piece of furniture while restoring the original floor around it. Mask edges remain crisp.
+- **Crop:** trims which portion of the generated layer is visible. Running the layer again still regenerates the full box.
+- **Crop feather:** softens the boundary where a cropped layer blends back into the image.
+
+Press **Draw on a new layer** to sketch directly over the image by hand at no cost. Visible drawing layers are included in what the model sees, so a rough sketch can guide placement for the next edit.
+
+Once your visible layers look right together, press **Merge to version** to flatten them into a new version in the tree. Merging costs no credits.
+
+## Changing the whole image
+
+For global adjustments such as lighting, weather, time of day or overall mood, write a prompt in the bar below the image and press **Dream**. Darkroom automatically folds any visible layers into the image before sending the pass.
+
+Whole-image runs return as **proposals**, displayed in dashed frames beneath their parent version. Select a proposal to preview it and compare it against the input, then choose **Keep as version** to promote it into the tree or **Discard this proposal** to drop it.
+
+<Frame caption="Previewing a whole-image proposal alongside the branching version tree">
+  <img src="/images/project-dream/pd_darkroom_proposals.webp" alt="Proposal preview of the hotel lobby. The Versions panel shows v1 with two dashed proposal rows and versions v2, v3 and v4 branching below; a bar under the image offers Close and Go to v2" />
+</Frame>
+
+## Versions
+
+The **Versions** panel nests each version underneath the one it was built from. Select any version to work from it; editing an earlier version creates a separate branch rather than overwriting later work. Each version keeps its own layers and proposals.
+
+Deleting a version removes its own layers and proposals while leaving any versions branched from it intact.
+
+## Session settings
+
+These controls apply to every new edit submitted in the session:
+
+| Setting | What it does |
+|---|---|
+| **Jobs go to** | Chooses which project stores the jobs created by this session. |
+| **Model** | Selects the model for region edits, **Run again** and **Dream**. Darkroom uses the same models as [Edit Image](/project-dream/job-types/edit-image). |
+| **Resolution** | Available on models that support resolution selection. **Auto** matches region edits to the size of the box and runs whole-image passes at 2K. |
+| **Keep everything else** | Instructs the model to preserve framing, architecture and colors outside what your prompt asks to change. |
+| **Auto-pad image** | Adds temporary padding when an image or region box has an unusual aspect ratio, then trims it back off so your framing does not shift. |
+
+Individual models may expose extra options of their own, such as **Fast mode**.
+
+## Using the Assistant
+
+Open **Assistant** when you would rather describe an outcome than break the work into individual boxes yourself, such as *"Populate the scene with people"* or *"Make it look like my reference image"*. The Assistant lays out a plan, runs region edits and whole-image **Dream** passes with your chosen model, and inspects each result before taking the next step. When a request could alter more of the scene than expected, it asks before proceeding.
+
+<Frame caption="The Assistant running through multi-step region edits inside the session">
+  <img src="/images/project-dream/pd_darkroom_assistant.webp" alt="Assistant panel with a finished region edit showing two variants of a guest at the desk, and a second edit, Someone by the lamp, developing at 95%" />
+</Frame>
+
+Everything the Assistant produces lands as ordinary layers, proposals and versions, so you can mask, switch variants or take over manually at any point. You can send follow-up instructions while it works or press **Stop** to halt it. Conversations stay saved with the session.
+
+<Note>
+Chatting with the Assistant costs no credits, but every edit it submits uses credits at the normal rate (a single request can start up to 12 edits). The Assistant runs on a third-party model.
+</Note>
+
+## Sharing with a team
+
+Under **Shared with**, the session's owner can assign a team so teammates can open the same session and see each other's changes live. Each member's jobs save to the project they selected under **Jobs go to**. Only the session owner can rename, unshare or delete the session.
+
+## Exporting and sending on
+
+The action buttons beside **Merge to version** copy or download the composited image, or pass it directly to another job type, a [Canvas](/project-dream/workspaces/canvas) or a [Flow Graph](/project-dream/workspaces/flow-graph). You can also copy or download any individual layer on its own.
+
+When running the desktop app with Photoshop connected, **Send to Photoshop** opens the image as a new Photoshop document with each visible layer preserved. See [Photoshop](/project-dream/integrations/photoshop).
+
+## Cost
+
+Region edits, **Run again** and **Dream** cost credits, with the exact price shown on the button before you submit. Drawing layers, masking, cropping and merging to a new version are free. If an edit fails, its credits are returned automatically, its job is removed from the project feed and the layer displays the error. If the session was closed when the edit failed, the refund and cleanup happen the next time you open the session.
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| **Enter** / **Esc** | Submit the prompt / clear the region box or close a preview |
+| **C** (hold) | Compare against the base image without layers |
+| **Space + drag** | Pan the canvas |
+| **+** / **-** / **0** | Zoom in / zoom out / fit to view |
+| **Left** / **Right arrow** | Previous / next variant |
+| **H** | Hide or show the selected layer |
+| **R** | Crop the selected layer |
+| **M** | Paint a mask on the selected layer |
+| **B** | Add or paint on a drawing layer |
+| **[** / **]** | Decrease / increase brush size while painting |
+| **Ctrl + Z** / **Ctrl + Y** | Undo / redo a brush stroke while painting |
+
+<Info>
+Darkroom requires a viewport at least 1024 px wide.
+</Info>

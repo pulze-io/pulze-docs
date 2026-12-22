@@ -1,0 +1,112 @@
+---
+title: "Prompts"
+description: "Match your prompt style to the model, draft prompts with the Prompt Builder, match colors with Color palette, and read prompt reviews."
+keywords: ['Project Dream prompts', 'instruction style prompt', 'descriptive style prompt', 'Prompt Builder', 'Color palette', 'Enhance prompt', 'Describe image', 'prompt review']
+---
+
+Different AI models respond to different ways of phrasing a request. Getting the style right for the chosen model does more for output quality than writing longer paragraphs.
+
+## Two prompt styles
+
+Most models expect either an **instruction** or a **description**, and a chip inside the prompt block shows which style the active model prefers. Models labelled **Describe or instruct** accept either approach.
+
+| Style | Where it is used | Example |
+|---|---|---|
+| **Instruction style** | Edit Image and most editing models | *Replace the carpet with oak floorboards.* |
+| **Descriptive style** | Text to Image, Image to Image and most video models | *A bright Scandinavian living room, oak floor, soft morning light.* |
+
+For **Edit Image**, keep instructions concise (roughly 10 to 140 characters) and state explicitly what should stay unchanged.
+
+## Built-in prompt helpers
+
+Several tools sit inside the prompt block so you do not have to write every prompt from scratch:
+
+<Frame caption="The prompt block in Edit Image and its built-in tools">
+  <img src="/images/project-dream/pd_prompts_block.webp" alt="Prompt block with callouts: 1 Instruction style chip, 2 Enhance, 3 Describe image, 4 Prompt AI picker set to Pulze, 5 Prompt Builder, 6 Color palette" />
+</Frame>
+
+1. **Style chip:** shows which prompt style the active model expects; open it for model-specific tips.
+2. **Enhance:** rewrites your draft with richer detail and previews a suggestion you can accept. To skip the preview step, turn on **Apply enhanced prompts instantly** in the **Prompt AI** menu. This is the same setting as **Auto-apply suggestions** under **Settings → Prompt assistance**.
+3. **Describe image** (**Ctrl + ↑**): inspects the loaded input image and drafts a prompt from it.
+4. **Prompt AI:** picks which AI service powers prompt enhancement and image description. Changing this does not change the model that generates your output.
+5. **[Prompt Builder](#prompt-builder):** turns a short, plain-language request into a full prompt tailored to the selected model.
+6. **[Color palette](#color-palette):** extracts colors from another image to steer the color scheme of your next result.
+
+You will also find **Prompt library** (clickable building blocks for the active job type, shown on larger screens) and **Prompt history**, which searches prompts from your earlier jobs.
+
+## Prompt Builder
+
+Use the **Prompt Builder** when you know the outcome you want but not how to phrase it for a specific model. Describe your goal in plain words, and Project Dream writes a prompt in the style the chosen model expects.
+
+<Frame caption="A short request turned into a full model-specific prompt in Prompt Builder">
+  <img src="/images/project-dream/pd_prompt_builder.webp" alt="Prompt Builder for Seedance 2.5 with two input images, the request 'move from Image 1 to Image 2, calm and slow, evening light', the generated prompt, and the Regenerate and Use this prompt buttons" />
+</Frame>
+
+<Steps>
+  <Step title="Open Prompt Builder">
+    Pick your model and load your input images first so the prompt can account for them, then press **Prompt Builder**.
+  </Step>
+  <Step title="Describe what you want">
+    Enter a short request, such as *"evening light, add people at the entrance"*. Your input images appear as numbered chips; press one to reference it directly in your request, for example *"use the chair from Image 2"*.
+  </Step>
+  <Step title="Build and refine">
+    Press **Build prompt**. You can edit the generated text by hand, or adjust your request and press **Regenerate**.
+  </Step>
+  <Step title="Apply the prompt">
+    Press **Use this prompt** to copy it into the prompt field. Nothing runs until you press **Dream**.
+  </Step>
+</Steps>
+
+- **Update my current prompt** appears whenever the prompt field already contains text. Switch it on to revise the existing prompt, or leave it off to start fresh from your new request.
+- **Recent requests** keeps your last 10 requests locally in the browser you are using.
+
+Prompt Builder costs no credits. It is also available inside [Canvas](/project-dream/workspaces/canvas), [Flow Graph](/project-dream/workspaces/flow-graph), [Darkroom](/project-dream/workspaces/darkroom) and the [Photoshop](/project-dream/integrations/photoshop) plugin.
+
+## Color palette
+
+**Color palette** extracts up to six colors from a source image and applies them as the color scheme of your next generation. Use it to match a mood board, brand colors or an earlier shot in the same series. Available in **Text to Image**, **Image to Image** and **Edit Image**.
+
+<Frame caption="Six colors sampled from a dusk reference image, organized from shadows to highlights">
+  <img src="/images/project-dream/pd_color_palette.webp" alt="Color palette window: a forest cabin at dusk with six color pins, a palette strip grouped into Shadows, Midtones and Highlights, Re-detect colors, Cancel and Use palette" />
+</Frame>
+
+<Steps>
+  <Step title="Add a color source">
+    Press **Color palette** and drop or pick the image whose colors you want to borrow. Project Dream samples up to six colors and shows what share of the frame each color represents.
+  </Step>
+  <Step title="Refine the swatches">
+    Drag any pin on the image to sample a different color, or click a swatch in the strip to exclude it. Press **Re-detect colors** to sample the image again from scratch.
+  </Step>
+  <Step title="Apply the palette">
+    Press **Use palette**. The **Color palette** button turns orange and displays your chosen swatches. Write your prompt as usual and press **Dream**.
+  </Step>
+</Steps>
+
+The palette guides the colors of objects, materials, lighting and atmosphere rather than tinting the frame like a color filter, so materials and light still look realistic.
+
+- **Stays active across jobs.** The palette remains turned on for subsequent runs until you press **×** on the button to clear it.
+- **Applied in the background.** The colors do not clutter the prompt field; Project Dream passes them along automatically.
+- **Reusable from job cards.** Completed job cards display the palette used to generate them. Select the palette on any card to load those exact colors again without touching your prompt or model.
+
+<Info>
+The source image stays in your browser and is never uploaded; only the extracted colors are kept.
+</Info>
+
+<Tip>
+To carry over style, composition or a specific surface material in addition to color, add the image as a reference input instead. The [Asset library](/project-dream/results/asset-library) includes ready-made materials and references.
+</Tip>
+
+## Prompt review
+
+After a job finishes, Project Dream checks your prompt against what that specific model responds to well. When it sees room for improvement, the job card displays **How to improve this prompt?**, often accompanied by a **Suggested prompt** you can load straight into the composer with **Use this prompt**. A frequent catch is writing a full scene description for an edit model that expects a direct instruction.
+
+<Frame caption="An expanded prompt review on a job card, with a suggested rewrite">
+  <img src="/images/project-dream/pd_prompts_review.webp" alt="Job card with an expanded 'How to improve this prompt?' box: a tip to name the light and viewpoint, a suggested prompt, and Use this prompt" />
+</Frame>
+
+## Writing for architecture and 3D
+
+- **Lock the geometry.** Include *"keep the architecture, camera and proportions exactly the same"* whenever the structure comes from a 3D model and must not drift.
+- **Name materials and lighting.** Specific phrases such as *"board-formed concrete, overcast sky, soft shadows"* steer the model far more reliably than vague requests like *"make it look nicer"*.
+- **Separate major additions into a second pass.** Establishing materials and lighting first, then adding people, cars or planting in a follow-up edit, gives cleaner control over both steps.
+- **Iterate from the best variation.** Generate 2 to 4 results, rate the strongest one, and use **Copy to input** to refine from there instead of starting over.

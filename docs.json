@@ -221,19 +221,85 @@
         "tab": "Project Dream",
         "cta": {
           "label": "Get Started",
-          "href": "/project-dream/index"
+          "href": "/project-dream/getting-started/quick-start"
         },
         "groups": [
           {
-            "group": "Project Dream",
+            "group": "Overview",
             "pages": [
               "project-dream/index",
-              "project-dream/models"
+              "project-dream/how-it-works"
+            ]
+          },
+          {
+            "group": "Getting Started",
+            "pages": [
+              "project-dream/getting-started/quick-start",
+              "project-dream/getting-started/installation",
+              "project-dream/getting-started/interface"
+            ]
+          },
+          {
+            "group": "Job types",
+            "pages": [
+              "project-dream/job-types/text-and-image-to-image",
+              "project-dream/job-types/edit-image",
+              "project-dream/job-types/creative-upscaler",
+              "project-dream/job-types/character-enhancer",
+              "project-dream/job-types/video",
+              "project-dream/job-types/3d-and-audio"
+            ]
+          },
+          {
+            "group": "Prompts & Assets",
+            "pages": [
+              "project-dream/results/prompts",
+              "project-dream/results/asset-library"
+            ]
+          },
+          {
+            "group": "Results",
+            "pages": [
+              "project-dream/results/results",
+              "project-dream/results/projects",
+              "project-dream/results/showcase"
+            ]
+          },
+          {
+            "group": "Workspaces",
+            "pages": [
+              "project-dream/workspaces/flow-graph",
+              "project-dream/workspaces/canvas",
+              "project-dream/workspaces/darkroom"
+            ]
+          },
+          {
+            "group": "Integrations",
+            "pages": [
+              "project-dream/integrations/plugins",
+              "project-dream/integrations/photoshop",
+              "project-dream/integrations/claude-connector"
+            ]
+          },
+          {
+            "group": "Account",
+            "pages": [
+              "project-dream/account/credits-and-licenses",
+              "project-dream/account/teams",
+              "project-dream/account/settings"
+            ]
+          },
+          {
+            "group": "Troubleshooting",
+            "pages": [
+              "project-dream/troubleshooting/plugin-not-installed"
             ]
           },
           {
             "group": "Resources",
             "pages": [
+              "project-dream/models",
+              "project-dream/faq",
               "project-dream/changelog"
             ]
           }

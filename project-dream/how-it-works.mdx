@@ -1,0 +1,78 @@
+---
+title: "How Project Dream Works"
+sidebarTitle: "How it works"
+description: "The six concepts behind Project Dream: job types, models, jobs, projects, credits and chaining."
+keywords: ['how Project Dream works', 'Project Dream concepts', 'AI job types and models', 'Project Dream credits', 'Project Dream projects']
+---
+
+Every screen in Project Dream comes back to six ideas: you pick a **job type**, choose a **model**, create a **job** that lands in a **project**, pay in **credits** when the job is not covered by a license, and chain the result into the next step.
+
+<Frame caption="Input, job type and model create a job whose results land in your project">
+  <img src="/images/project-dream/pd_concepts_diagram.webp" alt="Four cards left to right: a clay viewport with its prompt, the Edit Image job type with Google Nano Banana 3 and the Dream button, the job statuses Pending, Queued, Running, Completed, and the photoreal result in a project" />
+</Frame>
+
+## Job types
+
+A **job type** is the task you want to perform: **Text to Image**, **Edit Image**, **Creative Upscaler**, **Animate Image** and so on. Job types sit on the left rail under four groups: **Image**, **Video**, **Audio** and **3D**. Switching job types changes the composer so it only asks for the inputs and settings that task uses.
+
+| Group | Job types |
+|---|---|
+| **Image** | [Text to Image, Image to Image](/project-dream/job-types/text-and-image-to-image), [Edit Image](/project-dream/job-types/edit-image), [Creative Upscaler](/project-dream/job-types/creative-upscaler), [Character Enhancer](/project-dream/job-types/character-enhancer) |
+| **Video** | [Animate Image, Video Upscale, Edit Video](/project-dream/job-types/video) |
+| **Audio** | [Music Generation, Audio Generation](/project-dream/job-types/3d-and-audio) |
+| **3D** | [Image to 3D Model](/project-dream/job-types/3d-and-audio) |
+
+## Models
+
+Inside each job type you pick a **model**: either one of Pulze's own (such as ClearVision) or a third-party model such as Nano Banana, Seedream, Kling, Seedance or Magnific. Every job type starts on a sensible default, so you do not have to choose a model before your first run. When you open the model picker, it shows each model's creator, credit rate, typical speed and supported inputs. See [Models](/project-dream/models) for the full list.
+
+<Frame caption="The model picker, grouping models by creator with their credit cost per image">
+  <img src="/images/project-dream/pd_concepts_model_picker.webp" alt="Edit Image with the model picker open: a search field, Recommended and New filters, and models grouped by maker (Google, ByteDance, Black Forest Labs, OpenAI and more) with credits, resolution and image inputs per model" />
+</Frame>
+
+<Note>
+Third-party models run on their creators' servers, so your inputs are uploaded there to process the job. Project Dream asks for your consent the first time you submit to one. To restrict the app to Pulze's own models, turn on **Hide 3rd party models and services** under **Settings → Privacy**.
+</Note>
+
+## Jobs
+
+Pressing **Dream** submits a **job**. It appears as a card in your feed immediately and moves through **Pending**, **Queued**, **Running**, **Saving** and **Completed** (or **Failed**), so you can queue more work while it runs.
+
+Each job stores everything that went into it: the input images, the prompt, the model and the settings. That record is what lets you retry a failure, inspect how an image was made, or load those exact inputs back into the composer for another pass.
+
+## Projects
+
+Every job belongs to a **project**, which works like a folder for a client, a building or a shot. Until you pick one, jobs land in the **Playground**, which is your scratchpad. You can create projects for yourself or your team, group them in folders, and drag jobs between them. See [Projects](/project-dream/results/projects).
+
+## Credits
+
+Most jobs cost **credits**, and the exact price is shown on the **Dream** button before you press it. Pulze's own models cost no credits when you hold a Pro license; without one, you can still run them for credits. If a job fails, you can retry it for free or refund it to get the credits back. See [Credits and licenses](/project-dream/account/credits-and-licenses).
+
+## Chaining
+
+A finished result is rarely the final step. From any result, open **Send result to** to feed it straight into another job type: edit a viewport render, upscale it for delivery, enhance the people in it, animate it, or turn an object into a 3D model.
+
+<Frame caption="A common chain: viewport to Edit Image, then Creative Upscaler, then Animate Image">
+  <img src="/images/project-dream/pd_concepts_chain.webp" alt="Four frames: a clay 3ds Max viewport, its Edit Image result, a 4x upscaled close-up, and a video frame with a play button" />
+</Frame>
+
+## Workspaces
+
+The same six concepts apply across four **workspaces** in the header, each suited to a different way of working:
+
+<Frame caption="The four workspaces: Classic, Flow Graph, Canvas and Darkroom">
+  <img src="/images/project-dream/pd_workspaces.webp" alt="Four Project Dream screens: Classic with the composer and job feed, Flow Graph with connected nodes, Canvas with images, a sticky note and text on a board, and Darkroom with versions, a selected layer and the layers panel" />
+</Frame>
+
+| Workspace | When to use it |
+|---|---|
+| [Classic](/project-dream/getting-started/interface) | Run a single job from the composer and review its results in the feed. |
+| [Flow Graph](/project-dream/workspaces/flow-graph) | Wire a sequence of job types once and run the whole pipeline across shot after shot. |
+| [Canvas](/project-dream/workspaces/canvas) | Lay out renders and references side by side and iterate live with teammates. |
+| [Darkroom](/project-dream/workspaces/darkroom) | Refine one image region by region with edits as layers and a branching version tree. |
+
+## Next steps
+
+- [Installation](/project-dream/getting-started/installation): web app, desktop app and plugins
+- [Quick start](/project-dream/getting-started/quick-start): take a viewport through your first edit and upscale
+- [The interface](/project-dream/getting-started/interface): where every control lives

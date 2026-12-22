@@ -1,0 +1,44 @@
+---
+title: "3D & Audio"
+description: "Build textured 3D models from product photos, add sound effects to videos, and compose original music."
+keywords: ['Image to 3D Model', 'Audio Generation', 'Music Generation', 'Tripo', 'Meshy', 'Hunyuan3D', 'Mirelo', 'MiniMax Music']
+---
+
+Beyond images and video, Project Dream includes three job types under **3D** and **Audio** on the left rail for generating 3D assets, video Foley and original music.
+
+## Image to 3D Model
+
+Image to 3D Model builds a textured 3D mesh from reference photography, which is useful for furniture, props, products and background entourage you do not want to model from scratch.
+
+- **Images:** a **Front** image is required. Multi-view models also accept **Back**, **Left** and **Right** views to reconstruct the sides and rear more accurately.
+- **Models:** **Tripo H3.1** is the default, alongside **Tripo P2**, **Meshy V7**, **Hunyuan3D**, **Rodin 2.5**, **Trellis 2** and others. The model picker lists which views each model accepts and which 3D formats it outputs.
+- **Generate PBR:** creates metallic, roughness and normal texture maps alongside the mesh.
+- **Inspect and export:** finished results open in an interactive 3D viewer. Press **Download model** to bring the asset into your 3D application.
+- **Cost:** billed at a fixed credit price per generated model.
+
+<Frame caption="A front product photo turned into a textured 3D model">
+  <img src="/images/project-dream/pd_3d_result.webp" alt="Left: a front photo of an armchair used as input. Right: the generated textured 3D model of the armchair" />
+</Frame>
+
+## Audio Generation
+
+Audio Generation synthesizes sound effects and Foley timed to a video clip: footsteps, traffic, birds, water or ambient room tone.
+
+- **Input video:** up to 30 seconds long and 50 MB in size.
+- **Prompt (optional):** describe the specific sounds you want to hear, or leave it empty to let the model infer sound from the visuals.
+- **Models:** **Mirelo SFX 2.1** (default), **Mirelo SFX 2.0** and **Sonilo 1.1**.
+- **Output and cost:** returns your video with the generated audio track muxed in, billed per second of video.
+
+## Music Generation
+
+Music Generation composes an original track from a text description, with optional lyrics.
+
+- **Prompt:** describe the genre, mood, instrumentation and tempo.
+- **Lyrics (optional):** supply lyrics for vocals, or leave the block empty for an instrumental track.
+- **Duration:** selectable on models that support variable track length.
+- **Models:** **MiniMax Music 3** (default), **Google Lyria** and **ElevenLabs Music**.
+- **Cost:** billed per track or per minute, depending on the model.
+
+<Frame caption="The Music Generation composer with MiniMax Music 3 selected">
+  <img src="/images/project-dream/pd_music_composer.webp" alt="Music Generation composer: MiniMax Music 3, duration 1m to 4m, a prompt for calm piano and strings at 90 bpm, an empty Lyrics block, and Dream with the credit cost" />
+</Frame>

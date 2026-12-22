@@ -1,0 +1,66 @@
+---
+title: "Text to Image & Image to Image"
+sidebarTitle: "Text & Image to Image"
+description: "Generate images from a text description alone, or turn a viewport or clay render into a finished image with Pulze models."
+keywords: ['Text to Image', 'Image to Image', 'ClearVision', 'Nano Banana', 'Reference mood', 'Magic salt', 'Project Dream']
+---
+
+These two job types generate new images from a descriptive prompt. **Text to Image** starts from words alone; **Image to Image** starts from an existing viewport, clay render or sketch and rebuilds it with Pulze's own models while holding onto its composition.
+
+## Text to Image
+
+Text to Image creates an image from a description with no source image, which fits mood boards, material studies, background plates and early concept exploration.
+
+- **Prompt:** a description of at least 10 characters.
+- **Models:** **Seedream 5.5** is the default. Other options include **Nano Banana 3**, **GPT Image 2.6**, **Flux 3**, **Flux 2 Pro Realism**, **Flux Krea [Dev]** and Pulze's **ClearVision**.
+
+| Setting | What it does |
+|---|---|
+| **Aspect ratio** | Sets the shape of the output image. Defaults to 16:9. |
+| **Refine image** | Doubles the output resolution. Takes longer to render and costs more credits. |
+| **Number of results** | Generates 1, 2 or 4 variations in one job, when the chosen model supports it. |
+
+When you choose a Pulze model in Text to Image, the composer also exposes **Reference mood**, **Magic salt**, **Negative prompt** and **Seed**, covered in [Pulze-model options](#pulze-model-options) below.
+
+<Frame caption="The Text to Image composer with Seedream 5.5 selected">
+  <img src="/images/project-dream/pd_t2i_composer.webp" alt="Text to Image composer: Seedream 5.5, aspect ratio shapes, Refine image toggle, a prompt for a Nordic cabin at dusk with the Descriptive style chip, 1/2/4 results and the Dream button with cost" />
+</Frame>
+
+## Image to Image
+
+Image to Image turns a viewport, clay render or sketch into a finished image using Pulze's own models. Unlike [Edit Image](/project-dream/job-types/edit-image), where you write an instruction describing a change, here you describe the finished image you want to see.
+
+- **Input image:** use **Connections** to pull directly from a connected 3D application, or **Upload image** to drop or paste a file.
+- **Prompt:** describe the finished scene, using at least 7 characters.
+- **Models:** **ClearVision** (default) and the legacy **VividDreams**.
+
+| Setting | What it does |
+|---|---|
+| **Creativity** | Controls how much freedom the model takes when interpreting the input. Lower values stay close to your original image. |
+| **Resemblance** | Controls how strongly the structure and layout of the input image are preserved. |
+| **Presets** | Ready combinations of Creativity and Resemblance: **Touchup**, **Light**, **Default**, **Medium**, **High** and **Re-imagine**. Press **Save preset** to store your own slider settings. |
+| **Refine image** | Doubles the output resolution. Not available when a mask is active. |
+| **Mask** | Restricts generation to the painted region and leaves the rest of the image untouched. |
+
+<Frame caption="Creativity, Resemblance and the built-in presets in Image to Image">
+  <img src="/images/project-dream/pd_i2i_presets.webp" alt="Image to Image sliders: Creativity 95%, Resemblance 80%, and the presets Touchup, Light, Default, Medium, High, Re-imagine" />
+</Frame>
+
+## Pulze-model options
+
+Pulze models add four controls that third-party models do not use:
+
+| Option | What it does |
+|---|---|
+| **Reference mood** | Supplies a reference image whose lighting, palette and atmosphere carry over into the result. Adjust **Reference type** (**Light**, **Medium** or **Heavy**) and **Influence**, or pick a starting point from the **Reference library**, part of the [Asset library](/project-dream/results/asset-library). |
+| **Magic salt** | Appends Pulze's preset prompt enhancements behind the scenes. |
+| **Negative prompt** | Lists elements or qualities the model should avoid. |
+| **Seed** | Leaves generation random by default, or locks a fixed number so you can repeat a result while tweaking other settings. |
+
+<Frame caption="The Reference mood block, with Reference type and Influence">
+  <img src="/images/project-dream/pd_i2i_reference_mood.webp" alt="Reference mood block: an empty Reference mood image slot, Reference type Light / Medium / Heavy, and the Influence slider" />
+</Frame>
+
+## Cost
+
+Pulze models cost no credits when you hold a Pro license; without one, they are priced in credits like any other model. Results made on a free trial carry a watermark. Third-party models are priced per image multiplied by the number of results, and turning on **Refine image** adds to the price. The exact cost appears on the **Dream** button before you submit. See [Credits and licenses](/project-dream/account/credits-and-licenses).

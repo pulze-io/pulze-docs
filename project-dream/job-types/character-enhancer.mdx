@@ -1,0 +1,42 @@
+---
+title: "Character Enhancer"
+description: "Turn 3D people in architectural renders into photoreal humans while leaving the rest of the image untouched."
+keywords: ['Character Enhancer', '3D people AI', 'archviz characters', 'photoreal people render', 'Project Dream']
+---
+
+3D entourage people are often the first thing that gives an architectural render away. The **Character Enhancer** detects the people in your image and replaces each one with a photographed-looking person in the same pose and clothing, while leaving the surrounding architecture and lighting untouched.
+
+<Frame caption="Stiff 3D entourage before and after the Character Enhancer (ClearVision, v2, Medium preset)">
+  <img src="/images/project-dream/pd_character_before_after.webp" alt="Two panels of the same plaza crop: left three stiff, plastic-looking 3D people; right the Character Enhancer result (ClearVision, v2, Medium preset) with the same people, poses and clothes made photoreal" />
+</Frame>
+
+## How to use it
+
+<Steps>
+  <Step title="Add your render">
+    Drop, paste or fetch an image up to 7680 px on the long side. Project Dream runs character detection automatically and reports how many people it found, for example *"3 selected of 3"*.
+  </Step>
+  <Step title="Review the selection">
+    Open the selection editor to switch individual people on or off, or draw boxes around people automatic detection missed. Press **Re-detect characters** to run detection again. At least one character must remain enabled.
+
+    <Frame caption="The selection editor with three characters enabled and one switched off">
+      <img src="/images/project-dream/pd_character_segments.webp" alt="Edit Segments over a hotel lobby: three detected people boxed in orange and one disabled in grey, the segment list with Auto prompt toggles, Draw segment, Re-detect, and 3 of 4 enabled" />
+    </Frame>
+  </Step>
+  <Step title="Choose a preset and press Dream">
+    Pick a preset (**Minimal**, **Default**, **Medium**, **Heavy** or **Extreme**), add an optional prompt if you want to guide every selected character, and press **Dream**.
+  </Step>
+</Steps>
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| **Creativity** and **Resemblance** | Balance how freely each character is reimagined against how closely the result follows the original 3D figure. |
+| **Presets** | Step from light refinement (**Minimal**) to full regeneration (**Extreme**). Per-character prompts only take effect when **Extreme** is selected. |
+| **Use Character Enhancer v2** | Uses the newer enhancement engine. Enabled by default. |
+| **Mask** | Restricts character detection to a painted region of the image. |
+
+## Cost
+
+The Character Enhancer uses Pulze models, so it costs no credits when you hold a Pro license. Without one, you can still run it for credits, priced by the megapixels of the selected characters. Results made on a free trial carry a watermark. See [Credits and licenses](/project-dream/account/credits-and-licenses).

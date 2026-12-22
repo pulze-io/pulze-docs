@@ -1,0 +1,143 @@
+---
+title: "Plugin Not Installed"
+sidebarTitle: "Plugin not installed"
+description: "What to do when the Project Dream plugin does not appear in your 3D application or Photoshop: re-run the installer or copy the plugin files by hand."
+keywords: ['Project Dream plugin missing', 'install Project Dream plugin manually', '3ds Max plugin missing', 'Blender plugin missing', 'Photoshop ccx install']
+---
+
+When Project Dream is installed on Windows but its toolbar or menu entry does not appear inside a host application, one of two things usually happened:
+
+- **The host application was installed after Project Dream.** The installer only adds plugins for applications it detects at install time, so anything installed later is skipped.
+- **The automatic plugin install was blocked**, for example because the application was open at the time or its plugin folder needed administrator permissions.
+
+Work through the two steps below in order. Re-running the installer solves most cases.
+
+## 1. Re-run the installer
+
+<Steps>
+  <Step title="Close your host applications">
+    Quit every application you want the plugin installed into (3ds Max, Blender, Cinema 4D, Maya, Photoshop, Revit, Rhino and SketchUp). An open application locks its plugin files and prevents the installer from writing to them.
+  </Step>
+  <Step title="Run the Project Dream installer again">
+    Launch the same Windows installer you used originally. There is no need to uninstall first; running the installer again preserves your settings.
+  </Step>
+  <Step title="Check your applications">
+    On the component selection screen, confirm that every application and version you use is ticked, especially any application you installed recently.
+  </Step>
+  <Step title="Finish and reopen">
+    Complete the installation, then launch your host application. The Project Dream toolbar or menu entry should now appear.
+  </Step>
+</Steps>
+
+<Note>
+If an application's checkbox is missing or greyed out, the installer did not detect it. Confirm that the application is a [supported version](/project-dream/getting-started/installation#supported-applications) installed in its standard location, then run the installer again. If it is still not detected, install the plugin by hand below.
+</Note>
+
+## 2. Install the plugin by hand
+
+Every plugin already ships inside your Project Dream installation folder, under:
+
+```text
+C:\Program Files\Pulze\Project Dream\plugins\
+```
+
+Each host application has its own subfolder (`blender`, `cinema`, `max`, `maya`, `photoshop`, `revit`, `rhino` and `sketchup`). In the steps below, replace `<year>` or `<version>` with the version installed on your computer.
+
+<Warning>
+Close the host application before copying files. Destinations under `C:\ProgramData` and `C:\Program Files` require administrator rights; confirm the prompt when Windows asks.
+</Warning>
+
+<Tabs>
+  <Tab title="3ds Max">
+    1. Copy the contents of `plugins\max\<year>\`, together with `plugins\max\toolbar.ms`, into:
+       ```text
+       C:\ProgramData\Autodesk\ApplicationPlugins\ProjectDreamMax<year>\
+       ```
+    2. Copy the four icon files from `plugins\max\icons\` (`ProjectDreamMax_24.png`, `_30`, `_36` and `_48`) into both icon folders inside your 3ds Max installation (typically `C:\Program Files\Autodesk\3ds Max <year>\`):
+       ```text
+       <3ds Max install>\UI_ln\Icons\Light\
+       <3ds Max install>\UI_ln\Icons\Dark\
+       ```
+    3. Start 3ds Max. The plugin loads automatically.
+  </Tab>
+
+  <Tab title="Blender">
+    1. Copy the entire contents of `plugins\blender\` into:
+       ```text
+       %APPDATA%\Blender Foundation\Blender\<version>\scripts\addons\projectdream_blender\
+       ```
+       Create the `projectdream_blender` folder if it does not exist (`%APPDATA%` resolves to `C:\Users\<you>\AppData\Roaming`).
+    2. Start Blender and open **Edit → Preferences → Add-ons**.
+    3. Search for **Project Dream** and tick it to enable the add-on.
+  </Tab>
+
+  <Tab title="Cinema 4D">
+    1. Copy the entire contents of `plugins\cinema\` into a new `ProjectDream` folder inside Cinema 4D's `plugins` directory (typically `C:\Program Files\Maxon Cinema 4D <year>\plugins\ProjectDream\`):
+       ```text
+       <Cinema 4D install>\plugins\ProjectDream\
+       ```
+    2. Start Cinema 4D. Project Dream loads automatically under the **Extensions** menu.
+  </Tab>
+
+  <Tab title="Maya">
+    1. Copy the entire contents of `plugins\maya\` into:
+       ```text
+       C:\ProgramData\Autodesk\ApplicationPlugins\ProjectDreamMaya\
+       ```
+       This single folder covers every supported Maya version; the plugin detects the running version automatically.
+    2. Start Maya. The plugin loads automatically; you can verify it under **Windows → Settings/Preferences → Plug-in Manager**.
+  </Tab>
+
+  <Tab title="Photoshop">
+    The Photoshop plugin is distributed as an Adobe `.ccx` package:
+
+    ```text
+    C:\Program Files\Pulze\Project Dream\plugins\photoshop\project-dream-photoshop.ccx
+    ```
+
+    1. Double-click `project-dream-photoshop.ccx` so Adobe Creative Cloud installs the plugin.
+    2. If double-clicking does not launch Creative Cloud, run Adobe's plugin installer from a Command Prompt instead:
+       ```bat
+       "C:\Program Files\Common Files\Adobe\Adobe Desktop Common\RemoteComponents\UPI\UnifiedPluginInstallerAgent\UnifiedPluginInstallerAgent.exe" /install "C:\Program Files\Pulze\Project Dream\plugins\photoshop\project-dream-photoshop.ccx"
+       ```
+    3. Restart Photoshop. Project Dream appears under **Plugins → Project Dream**.
+  </Tab>
+
+  <Tab title="Revit">
+    Revit requires the add-in manifest and an updated path pointing to the plugin DLL.
+
+    1. Copy `plugins\revit\<year>\ProjectDreamRevit<year>.addin` into:
+       ```text
+       C:\ProgramData\Autodesk\Revit\Addins\<year>\
+       ```
+    2. Open the copied `.addin` file in Notepad, locate the `<Assembly>` line, and set it to the full path of the DLL inside your Project Dream folder:
+       ```xml
+       <Assembly>C:\Program Files\Pulze\Project Dream\plugins\revit\<year>\ProjectDreamRevit<year>.dll</Assembly>
+       ```
+       Save the file. A fresh copy of the manifest may contain a placeholder build path that does not exist on your machine.
+    3. Start Revit. Project Dream loads automatically under the **Add-Ins** tab.
+  </Tab>
+
+  <Tab title="Rhino">
+    1. Locate the `.rhp` file for your Rhino version inside the Project Dream `plugins` folder:
+       ```text
+       plugins\rhino\7\ProjectDreamRhino7.rhp
+       plugins\rhino\8\ProjectDreamRhino8.rhp
+       ```
+    2. Start Rhino and drag the `.rhp` file directly onto the Rhino window. Rhino registers and loads the plugin from that location; keep the file in the `plugins` folder afterwards.
+    3. Check **Tools → Options → Plug-ins** to confirm **Project Dream for Rhino** is listed and enabled, then restart Rhino if the toolbar does not appear right away.
+  </Tab>
+
+  <Tab title="SketchUp">
+    1. Start SketchUp and open **Window → Extension Manager**.
+    2. Press **Install Extension** and choose:
+       ```text
+       C:\Program Files\Pulze\Project Dream\plugins\sketchup\extension\project_dream.rbz
+       ```
+    3. Confirm the install, verify that **Project Dream** is enabled in the Extension Manager, and restart SketchUp.
+  </Tab>
+</Tabs>
+
+## Still missing?
+
+If the plugin still does not appear after both steps, contact [support@pulze.io](mailto:support@pulze.io) or ask on [Discord](https://discord.gg/BxtBs9aN4E) with the host application name and version you are running.

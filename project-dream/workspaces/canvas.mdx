@@ -1,0 +1,57 @@
+---
+title: "Canvas"
+description: "Lay out renders and references on an infinite board, generate edits and upscales side by side, and collaborate live with your team."
+keywords: ['Project Dream Canvas', 'mood board', 'collaborative image board', 'side by side AI editing', 'team collaboration']
+---
+
+A **Canvas** is an infinite, free-form board built for visual iteration. Drop in renders, screenshots and material references, arrange them however you like, and run edits or upscales right beside the source image. Share the board with your team to review options and generate together in real time.
+
+<Frame caption="A Canvas combining source renders, running edits, sticky notes, labels and a link card">
+  <img src="/images/project-dream/pd_canvas_overview.webp" alt="Canvas board 'Kitchen study': renders in a grid, jobs Running, Generating and Failed with Retry, a group with a sticky note 'Client wants warmer wood' and a text label, a freehand stroke and a link card" />
+</Frame>
+
+## Building the board
+
+- **Add images:** drag files onto the board or paste images from the clipboard anywhere. Press **Asset library** in the toolbar to add a material, reference or character from the [Asset library](/project-dream/results/asset-library).
+- **Annotate and organize:** use **Add note**, **Add text** and freehand drawing to leave direction for yourself or teammates, or paste URLs to turn them into link cards.
+- **Group items:** select items and press **G** to group them. Hold **Shift** while resizing a group to scale everything inside proportionally.
+- **Add Darkroom sessions:** place an existing [Darkroom](/project-dream/workspaces/darkroom) session on the board, or start a new one from any image. The session appears as a snapshot of its latest state; press its refresh button to pull in newer edits, or double-click to open the session in Darkroom. On a shared board, teammates see the snapshot, while only the session's owner can open it from the canvas.
+
+Canvases save automatically as you work.
+
+## Generating from images on the board
+
+Select an image on the board to open the generation panel underneath it:
+
+- **Edit:** write an instruction, choose an aspect ratio, optionally use **Draw mask** or **Draw on image**, and press **Generate**. Use [Prompt Builder](/project-dream/results/prompts#prompt-builder) to draft the instruction from a short request.
+- **Upscale:** run a creative upscale with scale ratio, creativity and an optional prompt.
+- **Combine into a new image:** select multiple images at once, drag them into the order you want, and describe how to bring them together.
+
+Each generated image appears on the board next to its source so you can compare results immediately. Every job also saves into the **target project** chosen on the right side of the workspace.
+
+<Frame caption="The generation panel below a selected image, offering Edit Image and Creative Upscaler">
+  <img src="/images/project-dream/pd_canvas_generate.webp" alt="A selected image on the canvas with the panel below it: Edit Image / Creative Upscaler tabs, Draw and annotate and Mask tiles, the instruction prompt, the model, Keep everything else and Generate with cost" />
+</Frame>
+
+## Collaborating with a team
+
+Private canvases are visible only to you. Choose **Share with team** to let teammates open and edit the same board simultaneously. Edits sync live and each person's cursor appears with their name so you can follow where everyone is working.
+
+<Frame caption="Live collaboration on a shared canvas, with teammate cursors labelled by name">
+  <img src="/images/project-dream/pd_canvas_collab.webp" alt="Shared canvas with two teammate cursors labelled with their names moving across the board" />
+</Frame>
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| **V** / **H** | Select tool / pan tool |
+| **N** / **T** | Add sticky note / add text |
+| **P** | Freehand draw |
+| **G** | Group selected items |
+| **Arrow keys** (**Shift + Arrows**) | Nudge selection by 1 px (or 10 px with Shift) |
+| **Double-click an image** | Open the image in the full-screen viewer |
+
+<Info>
+Canvas requires a viewport at least 1024 px wide.
+</Info>

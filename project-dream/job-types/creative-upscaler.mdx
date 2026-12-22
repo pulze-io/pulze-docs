@@ -1,0 +1,51 @@
+---
+title: "Creative Upscaler"
+description: "Enlarge images and add fine material and foliage detail with Pulze, Magnific and Clarity AI upscalers."
+keywords: ['Creative Upscaler', 'AI upscale', 'ClearVision', 'Magnific Creative', 'Magnific Precision v2', 'Clarity AI Crystal', 'Project Dream']
+---
+
+The **Creative Upscaler** enlarges images while rebuilding fine detail that a standard resize cannot create: crisp wood grain, sharper architectural edges, believable foliage and fabric textures. Most artists run it as the final step before client delivery.
+
+<Frame caption="A low-resolution terrace crop before and after a 4× upscale with Magnific Creative">
+  <img src="/images/project-dream/pd_upscale_before_after.webp" alt="Two panels of the same terrace crop: left the blurry 512 × 286 original, right the 4× Magnific Creative upscale with sharp wood grain, cushions and planting" />
+</Frame>
+
+## Inputs
+
+- **Image:** up to 7680 px on the long side.
+- **Prompt (optional):** describe the scene to steer how new detail is synthesized, or leave it blank to let the upscaler work from the image alone.
+
+## Choosing a model
+
+| Model | When to use it |
+|---|---|
+| **ClearVision** (Pulze) | Everyday upscaling for renders and edits. Free with a license. |
+| **Magnific Creative** | When you want the most added texture and micro-detail, such as foliage, stone and fabrics. |
+| **Magnific Precision v2** | When staying faithful to the original geometry and materials matters most. Use this for precision upscales. |
+| **Clarity AI Crystal** | Clean, faithful enlargement without heavy reinterpretation. |
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| **Upscale style** | Available on Pulze models. Choose **Simple** to enlarge cleanly, or **Creative** to enlarge and add new detail. **Simple upscale** under **Send result to** is a separate shortcut that enlarges the image cleanly from its own dialog. |
+| **Upscale ratio** | Controls how much larger the output will be; the resulting pixel dimensions are displayed alongside it. |
+| **Creativity** | Controls how much new detail the model may invent. |
+| **Resemblance** | Controls how closely the output sticks to the original image. |
+| **Restoration** / **Fractality** | Pushes finer texture into flat or soft areas. |
+| **Keep colors** | Brings the color grading back in line with the input image. |
+| **Presets** | Model-specific starting points, such as **Subtle**, **Default**, **Vivid** and **Wild**. |
+
+Magnific models expose additional parameters tailored to them, including **Optimized For** (such as 3D Renders, Nature & Landscapes and Portraits), **HDR**, **Flavor** and **Smart grain**.
+
+<Frame caption="Creative Upscaler settings on ClearVision, showing the output dimensions">
+  <img src="/images/project-dream/pd_upscale_settings.webp" alt="Creative Upscaler composer on ClearVision: Simple/Creative, upscale ratio 2x with 1920 × 1080 → 3840 × 2160, Upscale Method, Creativity, Resemblance and Restoration sliders, presets, Downsample, Keep colors and an optional prompt" />
+</Frame>
+
+<Tip>
+If the upscaler starts inventing detail that does not belong in the scene, lower **Creativity** and raise **Resemblance**, or switch to **Magnific Precision v2**.
+</Tip>
+
+## Cost
+
+Upscaling is priced by output size in megapixels and by the chosen model. Pulze models (**ClearVision** and other Pulze upscalers) cost no credits with a Pro license and can be run for credits without one. See [Credits and licenses](/project-dream/account/credits-and-licenses).

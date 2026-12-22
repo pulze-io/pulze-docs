@@ -1,0 +1,106 @@
+---
+title: "Asset Library"
+description: "Pick materials, reference images and characters for your prompts, and build a shared library for your studio."
+keywords: ['Project Dream asset library', 'material library', 'reference library', 'character library', 'AI textures', 'team materials', 'reference images']
+---
+
+The **Asset library** holds reusable reference images you can feed straight into your jobs: surface textures for materials, architectural references for lighting and mood, and people or animals to carry consistently across shots. Alongside Pulze's collection, you can upload your own assets, generate new ones, save finished results and share them with your team.
+
+| Tab | What it holds | Example prompt |
+|---|---|---|
+| **Materials** | Surface textures organized by type, including wood, stone, brick, metal and fabric. | *"Use the oak from image 2 on the floor."* |
+| **References** | Architectural scenes that establish mood, lighting and visual style. | *"Match the lighting of image 2."* |
+| **Characters** | People and animals to place in a shot or keep consistent across several edits. | *"Seat the woman from image 2 on the sofa."* |
+
+## Where to open it
+
+- **Edit Image and Video:** press **Asset library** above the image inputs. Your selection fills the first open reference slot. The button appears whenever the selected model or video input mode accepts reference images.
+- **Image to Image:** open **Reference library** inside the **Reference mood** block.
+- **Canvas:** choose **Asset library** from the toolbar or the right-click menu to place an asset directly onto the board.
+- **Flow Graph:** press **Asset library** on any **Image input** node.
+- **Darkroom:** choose it when adding a reference image to a prompt.
+
+## Adding an asset to a job
+
+<Steps>
+  <Step title="Find an asset">
+    Search by keyword, choose a category, or filter by source: **Library** (Pulze's built-in collection), **Mine**, **Team** or **Community**. References and characters also support tags and can be sorted by **Popular**, **Newest** or **Shuffle**.
+  </Step>
+  <Step title="Preview and adjust">
+    Select an image to open its preview panel. You can adjust colors on a material or flip a reference or character horizontally. Double-click an image to insert it immediately without adjustments.
+  </Step>
+  <Step title="Insert and reference it in your prompt">
+    Press **Use material**, **Use reference** or **Use character**, then refer to it by slot number in your prompt, for example *"use the oak from image 2 on the floor"*.
+  </Step>
+</Steps>
+
+### Adjusting a material
+
+<Frame caption="The Materials tab with color and tiling adjustments for a selected wood texture">
+  <img src="/images/project-dream/pd_asset_library_materials.webp" alt="Asset library on the Materials tab: categories on the left, a grid of wood textures, and a panel for Smoked oak with Quick looks, Temperature, Hue, Saturation and Brightness sliders and Use material" />
+</Frame>
+
+- **Quick looks:** one-click variations for **Warmer**, **Cooler**, **Lighter**, **Darker** and **Muted**.
+- **Color sliders:** fine-tune **Temperature**, **Hue**, **Saturation**, **Brightness** and **Contrast**. Your slider values carry over as you click through other materials so you can compare candidates under the same treatment. Press **Reset** to clear them.
+- **Rotate 90°:** rotates the texture orientation, for example to switch the direction of floorboards.
+- **Tile 3×3:** repeats the texture in the preview so you can inspect its scale and seams. Project Dream still inserts the single tile into your job.
+
+Adjustments apply only to the copy inserted into your job; the original asset in the library stays unchanged.
+
+### Browsing references
+
+<Frame caption="The References tab with source filters, categories and popular tags">
+  <img src="/images/project-dream/pd_asset_library_references.webp" alt="Asset library on the References tab: source and sort switches, categories, popular tags, a grid of architectural images, and the selected Forest cabin with its tags and Use reference" />
+</Frame>
+
+## Building your own library
+
+There are three ways to add assets to the library.
+
+### Upload existing images
+
+Press **Upload** in any tab, then drop, browse or paste as many files as you need. Give each image a name and category, and choose its visibility:
+
+| Visibility | Who can see it |
+|---|---|
+| **Private** | Only you. |
+| **Team** | Members of the teams you select. |
+| **Public** | Every Project Dream user, once Pulze reviews it. Until approval, only you see it, labelled **In review**. |
+
+Uploaded materials are resized to 1024 px on the long side; references and characters are resized to 1536 px. You can edit metadata or delete your uploads at any time. Deleting an asset removes it for everyone you shared it with.
+
+<Warning>
+Only publish a character as **Public** if the person pictured has consented.
+</Warning>
+
+### Generate new assets
+
+Press **Generate** to create four candidate assets from a short description. The controls adapt to the active tab, such as **Finish** and **Scale** for materials, **Time of day** for references, or **Pose** and **Outfit** for characters. Leave any option on **Auto** to let the model decide.
+
+Tick the variations you want to keep, press **Add to library**, then set their names and visibility.
+
+<Frame caption="Four generated wood textures with one selected to add to the library">
+  <img src="/images/project-dream/pd_asset_library_generate.webp" alt="Generate textures window: material Wood, 'white oak herringbone parquet', Finish, Tone, Scale and Condition options, four texture results with one ticked, Generate again with its credit cost and Add 1 to library" />
+</Frame>
+
+<Note>
+Generating assets costs credits, with the price shown on the button. Assets are generated by the third-party model named in the window, so your description is sent to that provider. Results also save to your active project, which means you can close the window while they run.
+</Note>
+
+### Save a finished result
+
+Hover over any finished result or open it in the viewer and choose **Save to asset library**. Pick **Materials**, **References** or **Characters**, then set its name, category and visibility.
+
+<Frame caption="Choosing whether to save a finished result as a material, reference or character">
+  <img src="/images/project-dream/pd_asset_library_save.webp" alt="Save to asset library window with three choices: Materials, a texture or surface; References, a mood, style or scene reference; Characters, a person or animal to place in scenes" />
+</Frame>
+
+<Info>
+Images generated with [trial credits](/project-dream/account/credits-and-licenses#free-trial) or carrying a watermark cannot be saved to the Asset library.
+</Info>
+
+## Next steps
+
+- [Edit Image](/project-dream/job-types/edit-image): combine up to nine inputs and references in one edit
+- [Prompts](/project-dream/results/prompts): reference input images by number and extract a color palette
+- [Teams](/project-dream/account/teams): everything you can share across your studio

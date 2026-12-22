@@ -1,0 +1,69 @@
+---
+title: "Flow Graph"
+description: "Wire Project Dream's inputs, prompts and job types into reusable node-based pipelines and run them in one click."
+keywords: ['Flow Graph', 'node pipeline', 'AI workflow automation', 'batch workflow', 'Project Dream graph']
+---
+
+A **Flow Graph** turns a multi-step workflow into a reusable pipeline of connected nodes. Build a chain once, such as pulling a viewport, running **Edit Image**, enlarging the output with **Creative Upscale** and animating it with **Image to Video**, and run the whole sequence on any new image against whichever project you pick.
+
+<Frame caption="A Flow Graph taking an input image and prompt through Edit Image, Creative Upscale, Image Comparer and Image to 3D">
+  <img src="/images/project-dream/pd_graph_overview.webp" alt="Flow Graph: Image input and Prompt input wired into Edit Image, then Creative Upscale, Image Comparer and Image to 3D, with results shown inside the nodes and a sticky note" />
+</Frame>
+
+## Managing graphs
+
+Graphs live outside individual projects so you can reuse the same pipeline across every client and scene. Open **Flow Graph** in the header to view **Your graphs**, where you can create, rename, clone, sort into folders or **Share with team**. Every graph you open appears as its own tab.
+
+Press **New Graph** to start from an empty canvas or pick a starter template such as **Viewport rendering with Edit Image**. Graphs shared by a team are read-only for other members; choose **Duplicate to edit & run** to work from your own copy.
+
+## Building a graph
+
+- **Add nodes:** right-click anywhere on the graph, drag from the node list, or paste an image or block of text directly onto the board.
+- **Connect sockets:** drag from an output socket to a compatible input socket. Wires carry typed data (**Image**, **Prompt**, **Video**, **Drawing** or **3D model**) and only matching types connect. Dropping a wire onto empty space opens a filtered menu of nodes that accept that type.
+- **Group nodes:** select related nodes and press **Ctrl + G** to group them so you can organize larger graphs and run a group on its own.
+
+<Frame caption="The right-click add-node menu, organized by category">
+  <img src="/images/project-dream/pd_graph_add_menu.webp" alt="Right-click add menu on the graph with sections Inputs, Image, Video and 3D, listing Prompt input, LLM Prompt, Image input, Video input, Plugin input, Edit Image, Creative Upscale and more" />
+</Frame>
+
+## Available nodes
+
+| Category | Nodes |
+|---|---|
+| **Inputs** | **Image input** (upload, paste or pick from the [Asset library](/project-dream/results/asset-library)), **Video input**, **Plugin input** (fetch directly from a connected 3D application in the desktop app), **Prompt input** (can also describe an input image or draft a prompt with [Prompt Builder](/project-dream/results/prompts#prompt-builder)) |
+| **Image** | **Edit Image**, **Text to Image**, **Image to Image**, **Creative Upscale**, **Mask**, **Draw and annotate** |
+| **Video** | **Image to Video**, **Video Upscale**, **Edit Video** |
+| **3D** | **Image to 3D** (accepts Front, Back, Left and Right views) |
+| **Utilities** | **LLM Prompt** (generates or rewrites text with AI), **Image Comparer**, **Notes**, **Reroute**, **Group** |
+
+Generation nodes expose the same models and settings as their corresponding [job types](/project-dream/how-it-works#job-types) in the Classic workspace.
+
+## Running a graph
+
+Before running, choose a **target project**; every job the graph submits lands in that project's feed so nothing gets lost.
+
+- **Run everything or a subset:** press **Dream** to execute the full graph (the button shows the combined credit cost). Select specific nodes or a group to **Dream selection** or **Dream group** instead.
+- **Per-node controls:** open a node's controls to **Run node**, **Run to here** (runs every upstream dependency, then that node) or **Pause node**.
+- **Progress and history:** each node displays its live state (**Queued**, **Running**, **Done**, **Failed** or **Needs input**) along with its output preview, and keeps a history of earlier runs.
+- **Failures and stopping:** if a node fails, downstream nodes that depend on it are skipped rather than wasting credits. Press **Stop** to halt an active run.
+
+<Frame caption="A Flow Graph mid-run, with editing locked until execution completes or stops">
+  <img src="/images/project-dream/pd_graph_running.webp" alt="Graph during a run: Edit Image Running, Creative Upscale and Image to Video Queued, the 'Graph is running — editing is locked' banner and the Stop button" />
+</Frame>
+
+## Keyboard shortcuts
+
+| Shortcut | Action |
+|---|---|
+| **Right-click** | Open the add-node menu |
+| **Space + drag** | Pan the graph |
+| **Alt + drag** | Duplicate the selected node |
+| **Ctrl + C** / **Ctrl + V** | Copy and paste nodes |
+| **Ctrl + Z** / **Ctrl + Y** | Undo and redo |
+| **Ctrl + G** | Group selected nodes |
+| **Ctrl + S** | Save the graph |
+| **Double-click a node title** | Zoom to fit that node |
+
+<Info>
+Flow Graph requires a viewport at least 1024 px wide.
+</Info>

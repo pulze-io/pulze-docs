@@ -1,0 +1,64 @@
+---
+title: "The Interface"
+description: "A tour of Project Dream: header, job type rail, composer, Dream dock, job feed, Home screen and mobile layout."
+keywords: ['Project Dream interface', 'Project Dream UI', 'job type rail', 'composer', 'Dream dock', 'job feed']
+---
+
+Most day-to-day work happens in the **Classic** workspace, where the controls on the left feed results into the list on the right. The header switches between Classic, the other workspaces ([Flow Graph](/project-dream/workspaces/flow-graph), [Canvas](/project-dream/workspaces/canvas) and [Darkroom](/project-dream/workspaces/darkroom)) and **Showcases** without leaving the app.
+
+<Frame caption="The Classic workspace">
+  <img src="/images/project-dream/pd_ui_overview.webp" alt="Project Dream Classic view with numbered callouts: 1 header, 2 job type rail, 3 composer, 4 Dream dock, 5 job feed, 6 project list" />
+</Frame>
+
+1. **Header.** The logo returns to **Home**. The view switcher moves between **Classic**, **Flow Graph**, **Canvas**, **Darkroom** and **Showcases**. The right side holds the news, team, license and credit badges alongside your avatar menu.
+2. **Job type rail.** Picks what you want to do, ordered by **Image**, **Video**, **Audio** and **3D**. The button at the bottom of the rail switches between one icon per job type and a compact layout that groups them into menus.
+3. **Composer.** Displays the inputs, prompt and settings for the active job type as stacked blocks. Each block is marked **Required**, **Optional** or **Ready**, so you can see at a glance what still needs filling in.
+4. **Dream dock.** Sets the number of results, shows the active model and credit price, and holds the **Dream** button (**Ctrl + Enter**). When a required input is missing, a line above the button tells you what to add.
+5. **Job feed.** Lists every job in the active project, newest first, grouped by day.
+6. **Project list.** Switches the active project. New jobs land in whichever project is selected here; see [Projects](/project-dream/results/projects#built-in-views) for the combined views.
+
+## Home
+
+The **Home** screen is your starting point when you open Project Dream. It shows your credit balance, **Pick up where you left off** (recent projects, graphs, canvases and Darkroom sessions), **Model Highlights**, **Start creating** tiles for every job type, community picks, news and tutorials.
+
+<Frame caption="The Home screen">
+  <img src="/images/project-dream/pd_ui_home.webp" alt="Home page: 'What would you like to create today?', credit balance, Pick up where you left off, Model Highlights, Start creating tiles, News and Tutorials" />
+</Frame>
+
+## Header badges and menus
+
+- **Avatar menu:** switches theme and language, and opens [Credit summary](/project-dream/account/credits-and-licenses#credit-summary), **About**, **Changelog**, [Settings](/project-dream/account/settings), Documentation, Discord and **Sign out**.
+- **Credits badge:** shows your current balance and plan. Press it to open the [Credit summary](/project-dream/account/credits-and-licenses#credit-summary), or press **+** to buy more credits.
+- **Teams badge:** appears when you belong to a Pulze team and lets you switch which team you are working for. See [Teams](/project-dream/account/teams).
+- **News badge:** lists newly added models and features.
+
+## Getting images in
+
+The image inputs in the Classic composer accept images in four ways:
+
+- **Drag and drop** a file from your computer onto the input block.
+- **Paste** from the clipboard with **Ctrl + V** after clicking the input block.
+- **Fetch from a connected app** in the desktop app: switch to **Connections** and press a chip under **Plugin connections** (**Viewport** or **VFB** for 3D apps, **Open document** or **Current selection** for Photoshop). In a Flow Graph, the **Plugin input** node does the same. Canvas and Darkroom cannot fetch from plugins directly. See [3D app plugins](/project-dream/integrations/plugins).
+- **Reuse an existing result:** open **Send result to** on any result to load it into another job type, or choose **Copy to input** on a job card.
+
+For reference slots in **Edit Image** and **Video**, you can also insert ready-made materials, architectural references and characters from the [Asset library](/project-dream/results/asset-library).
+
+<Frame caption="An image input switched to Connections, showing Viewport and VFB chips from 3ds Max">
+  <img src="/images/project-dream/pd_ui_image_input.webp" alt="Input image block with Connections selected and, under Plugin connections, a Viewport and a VFB chip for villa_living.max from 3ds Max" />
+</Frame>
+
+## Phones and tablets
+
+The web app adapts to smaller screens at [dream.pulze.io](https://dream.pulze.io). On a phone, a bottom tab bar holds **Home**, **Projects**, **New dream**, **Showcase** and **You**, and pressing **New dream** slides up the composer as a sheet.
+
+Flow Graph, Canvas and Darkroom need a viewport at least 1024 px wide. On a tablet, rotate the screen to landscape to use them.
+
+<Frame caption="Project Dream on a phone: a project feed and the composer sheet">
+  <img src="/images/project-dream/pd_ui_mobile.webp" alt="Two phones: a project feed with a running Text to Image job and the bottom tab bar, and the composer sheet with job type chips, settings and prompt" />
+</Frame>
+
+## Next steps
+
+- [Quick start](/project-dream/getting-started/quick-start): run your first Edit Image and upscale
+- [Working with results](/project-dream/results/results): job cards, filters, comparison viewer and result actions
+- [Projects](/project-dream/results/projects): organizing jobs by client or shot

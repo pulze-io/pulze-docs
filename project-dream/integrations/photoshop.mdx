@@ -1,0 +1,53 @@
+---
+title: "Photoshop"
+description: "Run Project Dream inside Photoshop to edit, upscale and generate directly on a selection, with results placed back as layers."
+keywords: ['Project Dream Photoshop plugin', 'Photoshop AI panel', 'Photoshop smart object AI', 'Send to Photoshop']
+---
+
+The Project Dream plugin for Photoshop puts the core image job types inside a native Photoshop panel so you can send a selection out for generation and receive the result back in place as a layer, without exporting or re-importing files.
+
+<Frame caption="The Project Dream panel open beside a marquee selection in Photoshop">
+  <img src="/images/project-dream/pd_ps_panel.webp" alt="Photoshop with a hotel lobby render, a marquee selection by the reception desk, and the Dream for Photoshop panel on the Instruct tab with a prompt and the Dream button" />
+</Frame>
+
+## Setup
+
+- Requires **Photoshop 2023 to 2026** (24.4 and newer) on Windows. The plugin is installed by the [desktop app installer](/project-dream/getting-started/installation).
+- Open the panel from **Plugins → Project Dream**.
+- Sign in on first use: the panel displays a code and opens your browser so you can confirm access with your Pulze account.
+
+## Selection in, layer out
+
+<Steps>
+  <Step title="Select the area to change">
+    Draw a marquee selection around the region you want to work on. With nothing selected, Project Dream uses the whole canvas.
+  </Step>
+  <Step title="Choose a job type">
+    Pick **Instruct** (Edit Image), **Upscale**, **Prompt** (Text to Image) or **Generate** (Image to Image), then write your prompt. [Prompt Builder](/project-dream/results/prompts#prompt-builder) in the prompt block can draft one from a short request.
+  </Step>
+  <Step title="Press Dream">
+    Project Dream sends the selected region along with a small margin of surrounding context so the generated pixels match the rest of the image.
+  </Step>
+  <Step title="Review the new layer">
+    When the job finishes, Project Dream places the result back into the document aligned to your selection, clipped to its shape, and named after the job type and prompt.
+  </Step>
+</Steps>
+
+<Frame caption="A selection sent through Instruct and placed back into Photoshop as a named smart object">
+  <img src="/images/project-dream/pd_ps_selection_result.webp" alt="Three panels: the lobby with an empty selection, the same view with a woman in a camel coat placed inside the selection, and the Layers panel with the new 'Instruct · Add a woman in a camel coat' smart object" />
+</Frame>
+
+- **Smart object mode** is on by default and packs all variations from a job into a single smart object. Turn it off if you prefer one separate layer per result.
+- When a job produces multiple results, every variation is placed into the document so you can toggle layer visibility to pick the one you want.
+
+## Working alongside the desktop app
+
+You can also move images in both directions between Photoshop and the full Project Dream desktop app:
+
+- In Project Dream, switch an image input to **Connections** and press **Open document** or **Current selection** to pull from Photoshop.
+- On any finished result in Project Dream, choose **Send to Photoshop** to place that image directly into the active Photoshop document.
+- In [Darkroom](/project-dream/workspaces/darkroom), **Send to Photoshop** creates a new document instead, with the base image as the background and each visible Darkroom layer as its own Photoshop layer.
+
+<Note>
+The Photoshop plugin and the Project Dream desktop app running on the same computer share a single Pro license seat.
+</Note>

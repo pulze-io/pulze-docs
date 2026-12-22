@@ -3,105 +3,104 @@ title: "Changelog"
 description: "Release notes and version history for Project Dream."
 "og:image": "https://docs.pulze.io/images/og/project-dream-changelog.png"
 "twitter:image": "https://docs.pulze.io/images/og/project-dream-changelog.png"
+"og:title": "Project Dream Changelog"
+"og:description": "Release notes and version history for Project Dream."
+"twitter:title": "Project Dream Changelog"
 mode: "wide"
 rss: true
 ---
 
+This page covers releases of the Windows desktop app and its host plugins. For web app features and new models, open **Changelog** in the avatar menu or the **News** badge in the header of [Project Dream](https://dream.pulze.io).
+
 <Update label="1.0.3" description="March 31, 2026">
-**New Features:**
-- Added support for 3ds Max 2027, Maya 2027, SketchUp 2026, and Blender 5.0/5.1
+Project Dream 1.0.3 adds plugin support for the latest 3ds Max, Maya, SketchUp and Blender releases and fixes Blender viewport capture and settings retention across updates.
+
+**Updates:**
+- Added plugin support for 3ds Max 2027, Maya 2027, SketchUp 2026 and Blender 5.0 / 5.1
 
 **Fixes:**
 - Fixed viewport capture not working in Blender
-- Fixed application window minimizing instead of coming to the foreground after login
-- Fixed app settings being deleted during application updates
+- Fixed the application window minimizing instead of coming to the foreground after browser sign-in
+- Fixed app settings being cleared during application updates
 </Update>
 
 <Update label="1.0.2" description="September 25, 2025">
 **Updates:**
-- Updated Photoshop plugin with support for selection-based exports and layer handling
+- Updated the Photoshop plugin with selection-based exports and improved layer placement
 
 **Fixes:**
-- Fixed 3ds Max Viewport Grab not respecting the display mode and timeline
+- Fixed 3ds Max viewport capture ignoring the active display mode and timeline position
 </Update>
 
 <Update label="1.0.1" description="September 16, 2025">
-First stable release of Project Dream with a new Photoshop plugin, native VFB integration, and expanded host support.
-
-**New Features:**
-- New Photoshop plugin for seamless image importing and exporting
-- New Corona and V-Ray VFB integration (3ds Max only)
+First stable release of Project Dream, adding the Photoshop plugin, V-Ray and Corona VFB integration in 3ds Max, and support for newer host application versions.
 
 **Updates:**
-- Expanded support for latest software versions: 3ds Max 2026, Revit 2025/2026, Blender 4.5, Maya 2026, SketchUp 2025, and Cinema 4D 2025/2026
-- Improved viewport grab quality in 3ds Max
+- Added the Photoshop plugin for sending selections to Project Dream and placing results back as layers
+- Added Corona and V-Ray VFB capture in 3ds Max
+- Added plugin support for 3ds Max 2026, Revit 2025 / 2026, Blender 4.5, Maya 2026, SketchUp 2025 and Cinema 4D 2025 / 2026
+- Improved viewport capture quality in 3ds Max
 
 **Fixes:**
-- Resolved Cinema 4D viewport capture issues
+- Fixed viewport capture issues in Cinema 4D
 </Update>
 
 <Update label="0.8.0" description="November 14, 2024">
-**New Features:**
-- New Animate Image feature that allows you to animate your images
-
 **Updates:**
-- Updated icons for the application
+- Added **Animate Image** to generate video clips from stills
+- Updated application icons
 
 **Fixes:**
-- Fixed plugins for Rhino 7, Cinema 4D 2024.5, and Cinema 4D 2025
+- Fixed plugins for Rhino 7, Cinema 4D 2024.5 and Cinema 4D 2025
 </Update>
 
 <Update label="0.7.0" description="July 9, 2024">
-Project Dream 0.7.0 introduces Style Transfer, mask painting, a reworked Generate pipeline, and major Creative Upscale improvements.
-
-**New Features:**
-- New Style Transfer feature - apply the style of one image to another
-- New mask painting on input images to apply effects only to specific areas
-- New Restoration slider in Creative Upscale to directly control the amount of added detail
-- Added job-type-related prompt placeholders
-- Added plugins for Blender 4.1, SketchUp 2024, and Maya 2025
+Project Dream 0.7.0 introduces Style Transfer, mask painting on input images, a reworked generation pipeline and up to 8K Creative Upscaling.
 
 **Updates:**
-- Creative Upscaling is now even faster and better, producing results up to 8K
-- Reworked the algorithm for all Generate jobs and consolidated down to a single input image method
-- Reference images in Generate jobs now work the same way as in Style Transfer
-- Prompt-only generations are 1.5x larger and slightly faster
-- Removed Variations jobs - result images now load into the Generation input instead
-- Reworked the Character Enhancer for more realistic results and slightly faster output
-- Each feature can now use its own input image for better and faster iteration
-- Enhance Character and Creative Upscale options now load generated images into their respective input fields
-- Moved the Magic Salt toggle to the Prompt input box
-- Added missing continuous workflow buttons to result views
-- Minor UI updates
+- Added **Style Transfer** to carry the look of one image onto another
+- Added mask painting on input images to restrict edits to a chosen region
+- Added the **Restoration** slider in Creative Upscale to control how much detail is added
+- Added job-type-specific prompt placeholders
+- Added plugins for Blender 4.1, SketchUp 2024 and Maya 2025
+- Faster Creative Upscaling with outputs up to 8K
+- Reworked the generation algorithm and unified input image handling
+- Reference images in generation jobs now follow the same behavior as Style Transfer
+- Prompt-only generations output 1.5× larger images and run faster
+- Replaced the separate Variations job type: result images now load directly back into the input
+- Reworked the Character Enhancer for more realistic people and shorter run times
+- Each job type now keeps its own input image so you can switch between job types without losing your setup
+- **Enhance Character** and **Creative Upscale** actions now load generated results directly into their respective inputs
+- Moved the **Magic salt** toggle into the prompt input block
+- Added missing workflow chaining buttons to result views
+- Minor interface updates
 </Update>
 
 <Update label="0.6.1" description="April 24, 2024">
 **Updates:**
-- Creative Upscaling is now much faster and produces noticeably better results
-- Added back the window header for easier handling
-- Improved the auto-update checker
-- Small UI updates
+- Faster Creative Upscaling with sharper output
+- Restored the window header for easier window handling
+- Improved the automatic update checker
+- Minor interface updates
 
 **Fixes:**
-- Many small bugfixes
+- General stability and bug fixes
 </Update>
 
 <Update label="0.6.0" description="April 3, 2024">
-Project Dream 0.6.0 expands plugin support across major DCCs, introduces the VividDreams model, and adds Creative Upscale.
-
-**New Features:**
-- Added new plugins for Revit, Rhino, SketchUp, Maya, Cinema 4D, and Blender
-- Added support for 3ds Max 2025
-- Added a brand new model called VividDreams
-- Added a new Image Strength slider alongside Creativity for finer control over input image influence
-- Added new Creative Upscale job type
-- Added a new, more extensive model browser
+Project Dream 0.6.0 adds plugins for six more host applications, introduces the VividDreams model and adds the Creative Upscale job type.
 
 **Updates:**
-- Most input methods and models have been renamed to better reflect their usage and avoid confusion
-- Character Detailer can now be used on almost any job type
-- Small UI updates
+- Added plugins for Revit, Rhino, SketchUp, Maya, Cinema 4D and Blender
+- Added support for 3ds Max 2025
+- Added the **VividDreams** model
+- Added an **Image Strength** slider alongside **Creativity** for finer control over input adherence
+- Added the **Creative Upscale** job type
+- Expanded the model browser
+- Renamed input methods and models for clarity
+- Enabled Character Detailer on most job types
+- Minor interface updates
 
 **Fixes:**
-- Many small bugfixes
+- General stability and bug fixes
 </Update>

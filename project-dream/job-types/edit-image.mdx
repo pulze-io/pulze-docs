@@ -1,0 +1,72 @@
+---
+title: "Edit Image"
+description: "Modify an existing image with plain instructions, steered by reference images, painted masks and drawn annotations."
+keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Seedream', 'Nano Banana', 'Project Dream']
+---
+
+**Edit Image** changes an existing image according to a plain instruction, such as *"Make it winter"*, *"Add a tree in the foreground"*, or *"Turn this viewport into a photorealistic render, keep the architecture exactly the same."* It is the primary job type for turning work-in-progress viewports into finished visuals and iterating on renders without re-rendering the scene.
+
+<Frame caption="One render taken through three instructions in Edit Image">
+  <img src="/images/project-dream/pd_edit_examples.webp" alt="A forest house render and three Edit Image results: a snowy winter evening, night with warm interior lights, and a family on the terrace" />
+</Frame>
+
+## Inputs
+
+- **Images:** add 1 to 9 images, depending on what the chosen model accepts. The **first image is always the one being edited**; any additional images act as references (for example, *"put this chair into the living room"*). Drag thumbnails to change their order, or press **Asset library** to add a ready-made material, reference or character. See [Asset library](/project-dream/results/asset-library).
+- **Prompt:** write an instruction of at least 7 characters. Short, direct instructions that name both the change and what must remain untouched work best.
+- **Prompt helpers:** **Describe image** drafts a prompt from your input image, the **Prompt Builder** writes one from a short request, and **Color palette** applies the colors of another image. See [Prompts](/project-dream/results/prompts#built-in-prompt-helpers).
+
+## Settings
+
+| Setting | What it does |
+|---|---|
+| **Model** | Defaults to **Seedream 5.5 Edit**. Models tagged **Supports masking** accept a painted mask. |
+| **Aspect ratio** | **Auto** preserves the shape of the input image. Pick a specific ratio when combining several reference images of different shapes. |
+| **Upscale result to 4K** | Runs a 2× upscale after the edit finishes. Increases the credit cost. |
+| **Layer decomposition** | Splits the finished result into separate editable layers, on models that support it. |
+| **Fast mode** | Skips prompt optimization to run quicker, at the same credit price. |
+| **Auto-pad image** | Pads the input to an aspect ratio the chosen model supports. |
+
+## Mask: only change this region
+
+A mask tells Project Dream where the edit is allowed to happen; everything outside the mask stays pixel-identical to the source image. Because Project Dream crops around the masked area, edits that crop on its own, and pastes the result back, small regions receive significantly more detail than an edit over the full frame.
+
+<Steps>
+  <Step title="Open the mask editor">
+    Press the **Mask** tile to open the editor, or press its folder icon (**Browse mask image**) to load a mask prepared in another application.
+  </Step>
+  <Step title="Paint the area to change">
+    Brush over the region the edit should affect. Hold **Alt** to erase, adjust **Brush size** as needed, or press **Invert mask** to flip the selection.
+  </Step>
+  <Step title="Save and run">
+    Press **Save mask**. The composer displays the mask overlaid on your input image. Write your instruction and press **Dream**.
+  </Step>
+</Steps>
+
+<Frame caption="The mask editor with the sofa masked for replacement">
+  <img src="/images/project-dream/pd_edit_mask_editor.webp" alt="Inpaint mask editor over a loft living room with the leather sofa painted in orange, rectangle, brush, pen and eraser tools, brush size and feather sliders, 10.2% masked and Save mask" />
+</Frame>
+
+<Note>
+Only models tagged **Supports masking** accept a mask. While a mask is active, **Aspect ratio** is locked to **Auto**, and **Auto-pad image** and **Layer decomposition** are turned off.
+</Note>
+
+## Draw and annotate
+
+When an instruction needs spatial precision, **Draw and annotate** lets you sketch shapes and short labels directly on the image to show *what* goes *where*: circle a corner and label it *"floor lamp"*, or draw a box labelled *"woman in a camel coat"*. Project Dream bakes the annotations onto the image before sending it, so this works with every model, including models that do not support masking.
+
+- Draw freehand strokes or rectangles, then select any shape to move, resize, rename or delete it.
+- Turning on **Crop region** limits the edit to the drawn area, similar to a mask. If you have also painted a mask, the mask takes precedence and **Crop region** is turned off.
+- You can combine a mask and drawn annotations in the same job.
+
+<Frame caption="Draw and annotate: the labelled box on the input and the resulting edit">
+  <img src="/images/project-dream/pd_edit_draw_annotate.webp" alt="Left: a hotel lobby with a red box at the reception labelled 'woman in a camel coat'. Right: the result with a woman in a camel coat standing in that spot" />
+</Frame>
+
+<Tip>
+When an image needs several local changes, use [Darkroom](/project-dream/workspaces/darkroom) instead: each edit stays on its own layer so you can hide, mask or rerun it independently.
+</Tip>
+
+## Cost
+
+Edit Image always costs credits, priced at a fixed rate per image for the selected model multiplied by the number of results. Turning on **Upscale result to 4K** increases the cost. See [Credits and licenses](/project-dream/account/credits-and-licenses).

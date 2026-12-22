@@ -1,0 +1,57 @@
+---
+title: "3D App Plugins"
+sidebarTitle: "3D app plugins"
+description: "Fetch viewports and frame buffers straight from 3ds Max, Maya, Revit, Rhino, SketchUp, Cinema 4D and Blender into Project Dream."
+keywords: ['3ds Max AI plugin', 'SketchUp AI plugin', 'Revit AI plugin', 'Blender AI plugin', 'viewport grab', 'VFB', 'Project Dream plugins']
+---
+
+When you run the Windows desktop app, Project Dream connects directly to your open 3D applications. Instead of taking screenshots, saving files and uploading them by hand, you switch an image input in the Classic composer to **Connections**, press **Viewport** or **VFB**, and the active view loads directly into the input.
+
+<Frame caption="Pulling a 3ds Max viewport into Project Dream through Plugin connections">
+  <img src="/images/project-dream/pd_plugins_grab_flow.webp" alt="Left: a 3ds Max window with a clay living-room viewport and the Project Dream toolbar button. Right: Dream's Input image block on Connections with Viewport and VFB chips for villa_living.max" />
+</Frame>
+
+## How it works
+
+<Steps>
+  <Step title="Install the desktop app and plugins">
+    Run the [Project Dream desktop installer](/project-dream/getting-started/installation) with your 3D applications closed, and make sure each application you use is ticked so its plugin is installed.
+  </Step>
+  <Step title="Open your 3D application and Project Dream">
+    Project Dream detects running host applications automatically. If you opened a scene after launching Dream and it does not appear right away, press **Refresh host list**. Pressing the **Project Dream** button inside a host application launches the desktop app or brings it to the front.
+  </Step>
+  <Step title="Fetch the view">
+    In the Classic composer, switch an image input block to **Connections** and press the chip you want under **Plugin connections**. Each chip displays the host application's icon and the name of the open scene file. In a [Flow Graph](/project-dream/workspaces/flow-graph), use the **Plugin input** node instead.
+  </Step>
+</Steps>
+
+| Chip | What it captures | Supported applications |
+|---|---|---|
+| **Viewport** | The active viewport | 3ds Max, Maya, Revit, Rhino, SketchUp, Cinema 4D, Blender |
+| **VFB** | The latest render from the virtual frame buffer | 3ds Max with V-Ray or Corona |
+| **Open document** / **Current selection** | The open image or active marquee selection | Photoshop |
+
+<Frame caption="Viewport and VFB chips for an open 3ds Max scene under Plugin connections">
+  <img src="/images/project-dream/pd_plugins_grab_buttons.webp" alt="Plugin connections with a Viewport and a VFB chip for villa_living.max from 3ds Max, and the refresh button" />
+</Frame>
+
+## Where to find the plugin
+
+| Application | Location inside the application |
+|---|---|
+| 3ds Max | **Project Dream** button under the **Pulze** toolbar category |
+| Blender | 3D Viewport sidebar → **Pulze** → **Project Dream** → **Open** |
+| Cinema 4D | **Extensions** menu |
+| Revit | **Add-Ins** tab |
+| Maya, Rhino, SketchUp | Loads automatically on startup as a **Project Dream** toolbar or menu entry |
+| Photoshop | **Plugins → Project Dream**. See [Photoshop](/project-dream/integrations/photoshop). |
+
+<Tip>
+Leave your 3D application visible rather than minimized before fetching: Windows lowers the capture quality of minimized windows.
+</Tip>
+
+## When a connection does not show up
+
+- **"No hosts found":** confirm that the 3D application is running and that its Project Dream plugin is installed. See [Plugin not installed](/project-dream/troubleshooting/plugin-not-installed).
+- **VFB fetch fails:** open the V-Ray or Corona frame buffer window inside 3ds Max before pressing **VFB**.
+- **No Connections tab in the input block:** you are using the web app in a browser. Live connections to 3D software and Photoshop require the Windows desktop app.

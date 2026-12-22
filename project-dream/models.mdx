@@ -1,8 +1,12 @@
 ---
 title: "Models"
-description: "All AI models available in Project Dream, for video, image, 3D, audio and music generation."
+description: "Every AI model integrated in Project Dream, grouped by job type and creator."
 "og:image": "https://docs.pulze.io/images/og/project-dream-models.png"
 "twitter:image": "https://docs.pulze.io/images/og/project-dream-models.png"
+"og:title": "Project Dream Supported Models"
+"og:description": "Every image, video, 3D, audio and music model integrated in Project Dream."
+"twitter:title": "Project Dream Supported Models"
+keywords: ['Project Dream models', 'supported AI models', 'Nano Banana', 'Seedream', 'Kling', 'Seedance', 'Magnific', 'TopazLabs Video AI', 'Tripo']
 ---
 
 export const Cols = () => (
@@ -15,203 +19,246 @@ export const Cols = () => (
 export const Head = () => (
   <thead>
     <tr>
-      <th style={{ textAlign: 'left' }}>Model Name</th>
+      <th style={{ textAlign: 'left' }}>Model</th>
       <th style={{ textAlign: 'left' }}>Creator</th>
     </tr>
   </thead>
 );
 
-The following models are currently integrated and available in Project Dream. The list is updated as new models are added or existing ones retire.
+These are the models currently integrated in Project Dream, grouped by [job type](/project-dream/how-it-works#job-types). Credit rates, typical run times and supported inputs are shown directly in the app's model picker, and this list is updated as new models arrive or older ones retire.
 
-## Image Generation
+## Text to Image
 
 <table>
   <Cols />
   <Head />
   <tbody>
-    <tr><td>ClearVision</td><td>Pulze</td></tr>
     <tr><td>Flux Krea [Dev]</td><td>Black Forest Labs (Krea)</td></tr>
     <tr><td>Flux 2 Pro Realism</td><td>Black Forest Labs</td></tr>
     <tr><td>Flux 3</td><td>Black Forest Labs</td></tr>
-    <tr><td>Nano Banana Pro</td><td>Google</td></tr>
-    <tr><td>Nano Banana 2.1</td><td>Google</td></tr>
+    <tr><td>Seedream 5.5</td><td>ByteDance</td></tr>
     <tr><td>Seedream 5 Pro</td><td>ByteDance</td></tr>
     <tr><td>Seedream 5 Flash</td><td>ByteDance</td></tr>
-    <tr><td>Muse Image</td><td>Meta</td></tr>
+    <tr><td>Nano Banana Pro</td><td>Google</td></tr>
+    <tr><td>Nano Banana 2.1</td><td>Google</td></tr>
+    <tr><td>Nano Banana 3</td><td>Google</td></tr>
     <tr><td>Krea 3</td><td>Krea</td></tr>
+    <tr><td>Muse Image</td><td>Meta</td></tr>
     <tr><td>GPT Image 2.5</td><td>OpenAI</td></tr>
-  </tbody>
-</table>
-
-## Image Upscaling
-
-<table>
-  <Cols />
-  <Head />
-  <tbody>
-    <tr><td>VintageLens</td><td>Pulze</td></tr>
+    <tr><td>GPT Image 2.6</td><td>OpenAI</td></tr>
     <tr><td>ClearVision</td><td>Pulze</td></tr>
-    <tr><td>Pulze Z-Image</td><td>Pulze</td></tr>
-    <tr><td>Magnific Precision v2</td><td>Magnific (Freepik)</td></tr>
-    <tr><td>Magnific Creative</td><td>Magnific (Freepik)</td></tr>
-    <tr><td>Clarity AI Crystal</td><td>Clarity AI</td></tr>
   </tbody>
 </table>
 
-## Image Editing (Instruct)
+## Image to Image
 
 <table>
   <Cols />
   <Head />
   <tbody>
-    <tr><td>Flux Kontext</td><td>Black Forest Labs</td></tr>
-    <tr><td>Flux 2 Max Edit</td><td>Black Forest Labs</td></tr>
+    <tr><td>VividDreams (legacy)</td><td>Pulze</td></tr>
+    <tr><td>ClearVision</td><td>Pulze</td></tr>
+  </tbody>
+</table>
+
+## Edit Image
+
+<table>
+  <Cols />
+  <Head />
+  <tbody>
     <tr><td>Flux 3 Edit</td><td>Black Forest Labs</td></tr>
-    <tr><td>Krea 3 Edit</td><td>Krea</td></tr>
-    <tr><td>SeedEdit 3</td><td>ByteDance</td></tr>
-    <tr><td>Seedream 4.5 Edit</td><td>ByteDance</td></tr>
+    <tr><td>Flux 3.1 Edit</td><td>Black Forest Labs</td></tr>
+    <tr><td>Flux 2 Max Edit</td><td>Black Forest Labs</td></tr>
+    <tr><td>Seedream 5.5 Edit</td><td>ByteDance</td></tr>
     <tr><td>Seedream 5 Pro Edit</td><td>ByteDance</td></tr>
     <tr><td>Seedream 5 Flash Edit</td><td>ByteDance</td></tr>
-    <tr><td>Qwen Image Edit Plus</td><td>Qwen (Alibaba)</td></tr>
     <tr><td>Google Nano Banana</td><td>Google</td></tr>
     <tr><td>Google Nano Banana Pro</td><td>Google</td></tr>
     <tr><td>Google Nano Banana 2.1</td><td>Google</td></tr>
+    <tr><td>Google Nano Banana 3</td><td>Google</td></tr>
+    <tr><td>Ideogram 4.6 Edit</td><td>Ideogram</td></tr>
+    <tr><td>Kling 4.0 Image</td><td>Kling</td></tr>
+    <tr><td>Krea 3 Edit</td><td>Krea</td></tr>
+    <tr><td>Uni-1 Max Edit</td><td>Luma</td></tr>
     <tr><td>Muse Image Edit</td><td>Meta</td></tr>
-    <tr><td>Fibo Edit 1.5</td><td>Bria</td></tr>
-    <tr><td>GPT Image 1.5 Edit</td><td>OpenAI</td></tr>
+    <tr><td>Muse Image 2 Edit</td><td>Meta</td></tr>
+    <tr><td>MAI-Image-2.7 Edit</td><td>Microsoft</td></tr>
+    <tr><td>MiniMax H3 Image Edit</td><td>MiniMax</td></tr>
     <tr><td>GPT Image 2.0 Edit</td><td>OpenAI</td></tr>
     <tr><td>GPT Image 2.5 Edit</td><td>OpenAI</td></tr>
+    <tr><td>GPT Image 2.6 Edit</td><td>OpenAI</td></tr>
     <tr><td>Grok Image Edit 2.0</td><td>xAI</td></tr>
-    <tr><td>Hunyuan Instruct Edit V3</td><td>Hunyuan (Tencent)</td></tr>
-    <tr><td>Ideogram 4.5 Edit</td><td>Ideogram</td></tr>
-    <tr><td>MAI-Image-2.5 Edit</td><td>Microsoft</td></tr>
-    <tr><td>Uni-1 Max Edit</td><td>Luma</td></tr>
   </tbody>
 </table>
 
-## Video Generation
+## Creative Upscaler
 
 <table>
   <Cols />
   <Head />
   <tbody>
-    <tr><td>RunwayML Gen4 Turbo</td><td>Runway</td></tr>
-    <tr><td>RunwayML Gen4.5</td><td>Runway</td></tr>
-    <tr><td>Luma Ray2</td><td>Luma</td></tr>
-    <tr><td>Luma Ray2 Flash</td><td>Luma</td></tr>
-    <tr><td>Vidu Q1</td><td>Vidu</td></tr>
-    <tr><td>Vidu Q3</td><td>Vidu</td></tr>
-    <tr><td>Vidu Q4</td><td>Vidu</td></tr>
+    <tr><td>Clarity AI Crystal</td><td>Clarity AI</td></tr>
+    <tr><td>Magnific Precision v2</td><td>Magnific (Freepik)</td></tr>
+    <tr><td>Magnific Creative</td><td>Magnific (Freepik)</td></tr>
+    <tr><td>VividDreams (legacy)</td><td>Pulze</td></tr>
+    <tr><td>VintageLens</td><td>Pulze</td></tr>
+    <tr><td>ClearVision</td><td>Pulze</td></tr>
+    <tr><td>Z-Image Upscaler</td><td>Pulze</td></tr>
+    <tr><td>Qwen Upscaler</td><td>Pulze</td></tr>
+    <tr><td>VividDreamsNext</td><td>Pulze</td></tr>
+  </tbody>
+</table>
+
+## Character Enhancer
+
+<table>
+  <Cols />
+  <Head />
+  <tbody>
+    <tr><td>VividDreams (legacy)</td><td>Pulze</td></tr>
+    <tr><td>ClearVision</td><td>Pulze</td></tr>
+  </tbody>
+</table>
+
+## Animate Image
+
+<table>
+  <Cols />
+  <Head />
+  <tbody>
+    <tr><td>Wan 2.6</td><td>Alibaba</td></tr>
+    <tr><td>Happy Horse 1.1</td><td>Alibaba</td></tr>
+    <tr><td>Wan 3.0 Prime</td><td>Alibaba</td></tr>
+    <tr><td>Happy Wan Prime</td><td>Alibaba</td></tr>
+    <tr><td>Flux 3</td><td>Black Forest Labs</td></tr>
+    <tr><td>Flux 3 Max</td><td>Black Forest Labs</td></tr>
+    <tr><td>Flux 3.1</td><td>Black Forest Labs</td></tr>
+    <tr><td>Seedance 1.0 Pro</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.0</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.5</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.6</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.5 Flash</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.0 Fast</td><td>ByteDance</td></tr>
+    <tr><td>Gemini Omni 1.2 Flash</td><td>Google</td></tr>
     <tr><td>Kling 1.6 Elements</td><td>Kling</td></tr>
     <tr><td>Kling 2.1 Pro</td><td>Kling</td></tr>
     <tr><td>Kling 2.1 Master</td><td>Kling</td></tr>
     <tr><td>Kling 2.5 Turbo</td><td>Kling</td></tr>
     <tr><td>Kling 2.6 Pro</td><td>Kling</td></tr>
     <tr><td>Kling 3.0 Pro</td><td>Kling</td></tr>
-    <tr><td>Kling 4.0</td><td>Kling</td></tr>
-    <tr><td>Kling o1</td><td>Kling</td></tr>
     <tr><td>Kling o3</td><td>Kling</td></tr>
-    <tr><td>Seedance 1.0 Pro</td><td>ByteDance</td></tr>
-    <tr><td>Seedance 1.5 Pro</td><td>ByteDance</td></tr>
-    <tr><td>Seedance 2.0</td><td>ByteDance</td></tr>
-    <tr><td>Seedance 2.0 Fast</td><td>ByteDance</td></tr>
-    <tr><td>Seedance 2.5</td><td>ByteDance</td></tr>
-    <tr><td>Wan 2.6</td><td>Alibaba (Wan)</td></tr>
-    <tr><td>Wan 3.0 Prime</td><td>Alibaba (Wan)</td></tr>
-    <tr><td>Happy Horse 1.1</td><td>Alibaba (Wan)</td></tr>
-    <tr><td>MiniMax Hailuo 2.3 Pro</td><td>MiniMax</td></tr>
-    <tr><td>MiniMax Hailuo 3</td><td>MiniMax</td></tr>
-    <tr><td>MiniMax H3 Max</td><td>MiniMax</td></tr>
-    <tr><td>Google Veo 2</td><td>Google</td></tr>
-    <tr><td>Google Veo 3.1</td><td>Google</td></tr>
-    <tr><td>Google Veo 3.1 Fast</td><td>Google</td></tr>
-    <tr><td>Gemini Omni Flash</td><td>Google</td></tr>
-    <tr><td>Gemini Omni 1.1 Flash</td><td>Google</td></tr>
+    <tr><td>Kling 4.0</td><td>Kling</td></tr>
+    <tr><td>Kling 4.5 Preview</td><td>Kling</td></tr>
     <tr><td>LTXV 2.3 Pro</td><td>Lightricks</td></tr>
     <tr><td>LTXV 2.5 Pro</td><td>Lightricks</td></tr>
+    <tr><td>Luma Ray2</td><td>Luma</td></tr>
+    <tr><td>Muse Video 2</td><td>Meta</td></tr>
+    <tr><td>MiniMax Hailuo 3</td><td>MiniMax</td></tr>
+    <tr><td>MiniMax H3 Max</td><td>MiniMax</td></tr>
+    <tr><td>PixVerse 7</td><td>PixVerse</td></tr>
+    <tr><td>RunwayML Gen4.5</td><td>Runway</td></tr>
+    <tr><td>Magi 2</td><td>Sand AI</td></tr>
+    <tr><td>Vidu Q1</td><td>Vidu</td></tr>
+    <tr><td>Vidu Q3</td><td>Vidu</td></tr>
+    <tr><td>Vidu Q4</td><td>Vidu</td></tr>
     <tr><td>Grok Imagine 1.5</td><td>xAI</td></tr>
-    <tr><td>Flux 3</td><td>Black Forest Labs</td></tr>
-    <tr><td>Flux 3 Max</td><td>Black Forest Labs</td></tr>
   </tbody>
 </table>
 
-## Video Upscaling
+## Video Upscale
 
 <table>
   <Cols />
   <Head />
   <tbody>
-    <tr><td>TopazLabs Video AI</td><td>Topaz</td></tr>
-    <tr><td>FlashVSR</td><td>OIL</td></tr>
+    <tr><td>FLUX Video Upscale</td><td>Black Forest Labs</td></tr>
+    <tr><td>Gemini Omni 1.2</td><td>Google</td></tr>
+    <tr><td>LTX 2.5 Upscale</td><td>Lightricks</td></tr>
     <tr><td>Magnific Creative</td><td>Magnific (Freepik)</td></tr>
     <tr><td>Magnific Precision</td><td>Magnific (Freepik)</td></tr>
-    <tr><td>FLUX Video Upscale</td><td>Black Forest Labs</td></tr>
+    <tr><td>FlashVSR+</td><td>OIL</td></tr>
+    <tr><td>TopazLabs Video AI</td><td>Topaz</td></tr>
   </tbody>
 </table>
 
-## Video Editing / Modification
+## Edit Video
 
 <table>
   <Cols />
   <Head />
   <tbody>
-    <tr><td>Luma Ray3.2 | Modify</td><td>Luma</td></tr>
+    <tr><td>Wan 3.0 Prime</td><td>Alibaba</td></tr>
+    <tr><td>Happy Wan Prime</td><td>Alibaba</td></tr>
+    <tr><td>FLUX 3 Edit</td><td>Black Forest Labs</td></tr>
+    <tr><td>Seedance 2.0</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.5</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.6</td><td>ByteDance</td></tr>
+    <tr><td>Seedance 2.5 Flash</td><td>ByteDance</td></tr>
+    <tr><td>Gemini Omni 1.2 Flash</td><td>Google</td></tr>
+    <tr><td>Kling o3</td><td>Kling</td></tr>
+    <tr><td>LTX 2.5</td><td>Lightricks</td></tr>
+    <tr><td>LTX 2.5 Layout to Render</td><td>Lightricks</td></tr>
+    <tr><td>Luma Ray3.2</td><td>Luma</td></tr>
+    <tr><td>Muse Video 2</td><td>Meta</td></tr>
+    <tr><td>MiniMax H3</td><td>MiniMax</td></tr>
     <tr><td>Runway Aleph 2</td><td>Runway</td></tr>
-    <tr><td>Kling o3 Video Edit</td><td>Kling</td></tr>
-    <tr><td>Seedance 2.0 | Edit</td><td>ByteDance</td></tr>
-    <tr><td>Seedance 2.5 | Edit</td><td>ByteDance</td></tr>
-    <tr><td>Gemini Omni 1.1 Flash | Edit</td><td>Google</td></tr>
-    <tr><td>MiniMax H3 | Edit</td><td>MiniMax</td></tr>
-    <tr><td>Wan 3.0 Prime | Edit</td><td>Alibaba (Wan)</td></tr>
-    <tr><td>Flux 3 Edit</td><td>Black Forest Labs</td></tr>
   </tbody>
 </table>
 
-## Image-to-3D Model
+## Music Generation
 
 <table>
   <Cols />
   <Head />
   <tbody>
-    <tr><td>Hunyuan3D v3.1</td><td>Hunyuan (Tencent)</td></tr>
-    <tr><td>Tripo H3.1</td><td>Tripo</td></tr>
-    <tr><td>Tripo P2</td><td>Tripo</td></tr>
-    <tr><td>Trellis 2</td><td>Microsoft</td></tr>
-    <tr><td>ReconViaGen 0.5 Preview</td><td>OIL</td></tr>
-    <tr><td>Meshy V7</td><td>Meshy</td></tr>
-    <tr><td>Omnipart</td><td>Omny</td></tr>
-    <tr><td>SAM3D Object</td><td>Meta</td></tr>
-    <tr><td>Pixal3D</td><td>OIL</td></tr>
-    <tr><td>Rodin 2.5</td><td>Hyper3D</td></tr>
-    <tr><td>Hitem 3D 3.0</td><td>Hitem3D</td></tr>
-  </tbody>
-</table>
-
-## Audio from Video
-
-<table>
-  <Cols />
-  <Head />
-  <tbody>
-    <tr><td>Hunyuan Video Foley</td><td>Hunyuan (Tencent)</td></tr>
-    <tr><td>Mirelo SFX 2.0</td><td>Mirelo</td></tr>
-    <tr><td>Sonilo 1.1</td><td>Alibaba</td></tr>
-  </tbody>
-</table>
-
-## Text-to-Music
-
-<table>
-  <Cols />
-  <Head />
-  <tbody>
-    <tr><td>MiniMax Music 3</td><td>MiniMax</td></tr>
+    <tr><td>ElevenLabs Music 2.5</td><td>ElevenLabs</td></tr>
     <tr><td>Google Lyria 3 Pro</td><td>Google</td></tr>
     <tr><td>Google Lyria 3.5</td><td>Google</td></tr>
-    <tr><td>ElevenLabs Music 2.5</td><td>ElevenLabs</td></tr>
+    <tr><td>Google Lyria 4</td><td>Google</td></tr>
+    <tr><td>MiniMax Music 3</td><td>MiniMax</td></tr>
+    <tr><td>MiniMax Music 2.6</td><td>MiniMax</td></tr>
+    <tr><td>Mureka 9.5</td><td>Mureka</td></tr>
+    <tr><td>Mureka 9.5 Instrumental</td><td>Mureka</td></tr>
   </tbody>
 </table>
 
----
+## Audio Generation
 
-Missing a model you'd like to see? Reach out to [support@pulze.io](mailto:support@pulze.io) or ping us on [Discord](https://discord.com/invite/BxtBs9aN4E) and we'll look into adding it.
+<table>
+  <Cols />
+  <Head />
+  <tbody>
+    <tr><td>Sonilo 1.1</td><td>Alibaba</td></tr>
+    <tr><td>Mirelo SFX 2.0</td><td>Mirelo</td></tr>
+    <tr><td>Mirelo SFX 2.1</td><td>Mirelo</td></tr>
+  </tbody>
+</table>
+
+## Image to 3D Model
+
+<table>
+  <Cols />
+  <Head />
+  <tbody>
+    <tr><td>Seed3D 3.0</td><td>ByteDance</td></tr>
+    <tr><td>Hitem 3D 3.0</td><td>Hitem3D</td></tr>
+    <tr><td>Hunyuan3D v3.1</td><td>Hunyuan (Tencent)</td></tr>
+    <tr><td>Hunyuan3D v3.6</td><td>Hunyuan (Tencent)</td></tr>
+    <tr><td>Rodin 2.5</td><td>Hyper3D</td></tr>
+    <tr><td>Meshy V7</td><td>Meshy</td></tr>
+    <tr><td>Meshy V7.5</td><td>Meshy</td></tr>
+    <tr><td>Meshy T2.5</td><td>Meshy</td></tr>
+    <tr><td>SAM3D Object</td><td>Meta</td></tr>
+    <tr><td>Trellis 2</td><td>Microsoft</td></tr>
+    <tr><td>ReconViaGen 0.5 Preview</td><td>OIL</td></tr>
+    <tr><td>Pixal3D</td><td>OIL</td></tr>
+    <tr><td>Tripo H3.1</td><td>Tripo</td></tr>
+    <tr><td>Tripo P2</td><td>Tripo</td></tr>
+    <tr><td>Tripo H3.5</td><td>Tripo</td></tr>
+  </tbody>
+</table>
+
+## Requesting a model
+
+Missing a model your studio relies on? Write to [support@pulze.io](mailto:support@pulze.io) or let us know on [Discord](https://discord.gg/BxtBs9aN4E).
