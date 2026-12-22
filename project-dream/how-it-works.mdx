@@ -1,30 +1,30 @@
 ---
 title: "How Project Dream Works"
 sidebarTitle: "How it works"
-description: "The six concepts behind Project Dream: modes, models, jobs, projects, credits and chaining."
-keywords: ['how Project Dream works', 'Project Dream concepts', 'AI modes and models', 'Project Dream credits', 'Project Dream projects']
+description: "The six concepts behind Project Dream: job types, models, jobs, projects, credits and chaining."
+keywords: ['how Project Dream works', 'Project Dream concepts', 'AI job types and models', 'Project Dream credits', 'Project Dream projects']
 ---
 
-Every screen in Project Dream comes back to six ideas: you pick a **mode**, choose a **model**, create a **job** that lands in a **project**, pay in **credits** when the job is not covered by a license, and chain the result into the next step.
+Every screen in Project Dream comes back to six ideas: you pick a **job type**, choose a **model**, create a **job** that lands in a **project**, pay in **credits** when the job is not covered by a license, and chain the result into the next step.
 
-<Frame caption="Input, mode and model create a job whose results land in your project">
-  <img src="/images/project-dream/pd_concepts_diagram.webp" alt="Four cards left to right: a clay viewport with its prompt, the Edit Image mode with Google Nano Banana 2 and the Dream button, the job statuses Pending, Queued, Running, Completed, and the photoreal result in a project" />
+<Frame caption="Input, job type and model create a job whose results land in your project">
+  <img src="/images/project-dream/pd_concepts_diagram.webp" alt="Four cards left to right: a clay viewport with its prompt, the Edit Image job type with Google Nano Banana 2 and the Dream button, the job statuses Pending, Queued, Running, Completed, and the photoreal result in a project" />
 </Frame>
 
-## Modes
+## Job types
 
-A **mode** is the task you want to perform: **Text to Image**, **Edit Image**, **Creative Upscaler**, **Animate Image** and so on. Modes sit on the left rail under four groups: **Image**, **Video**, **Audio** and **3D**. Switching modes changes the composer so it only asks for the inputs and settings that task uses.
+A **job type** is the task you want to perform: **Text to Image**, **Edit Image**, **Creative Upscaler**, **Animate Image** and so on. Job types sit on the left rail under four groups: **Image**, **Video**, **Audio** and **3D**. Switching job types changes the composer so it only asks for the inputs and settings that task uses.
 
-| Group | Modes |
+| Group | Job types |
 |---|---|
-| **Image** | [Text to Image, Image to Image](/project-dream/modes/text-and-image-to-image), [Edit Image](/project-dream/modes/edit-image), [Creative Upscaler](/project-dream/modes/creative-upscaler), [Character Enhancer](/project-dream/modes/character-enhancer) |
-| **Video** | [Animate Image, Video Upscale, Edit Video](/project-dream/modes/video) |
-| **Audio** | [Music Generation, Audio Generation](/project-dream/modes/3d-and-audio) |
-| **3D** | [Image to 3D Model](/project-dream/modes/3d-and-audio) |
+| **Image** | [Text to Image, Image to Image](/project-dream/job-types/text-and-image-to-image), [Edit Image](/project-dream/job-types/edit-image), [Creative Upscaler](/project-dream/job-types/creative-upscaler), [Character Enhancer](/project-dream/job-types/character-enhancer) |
+| **Video** | [Animate Image, Video Upscale, Edit Video](/project-dream/job-types/video) |
+| **Audio** | [Music Generation, Audio Generation](/project-dream/job-types/3d-and-audio) |
+| **3D** | [Image to 3D Model](/project-dream/job-types/3d-and-audio) |
 
 ## Models
 
-Inside each mode you pick a **model**: either one of Pulze's own (such as ClearVision) or a third-party model such as Nano Banana, Seedream, Kling, Veo or Magnific. Every mode starts on a sensible default, so you do not have to choose a model before your first run. When you open the model picker, it shows each model's creator, credit rate, typical speed and supported inputs. See [Models](/project-dream/models) for the full list.
+Inside each job type you pick a **model**: either one of Pulze's own (such as ClearVision) or a third-party model such as Nano Banana, Seedream, Kling, Veo or Magnific. Every job type starts on a sensible default, so you do not have to choose a model before your first run. When you open the model picker, it shows each model's creator, credit rate, typical speed and supported inputs. See [Models](/project-dream/models) for the full list.
 
 <Frame caption="The model picker, showing creators, tags and credit cost per image">
   <img src="/images/project-dream/pd_concepts_model_picker.webp" alt="Edit Image with the model picker open: Search models, Recommended models such as Muse Image Edit, Seedream 5 Pro Edit and Google Nano Banana 2 with maker logos, New tags and credits per image" />
@@ -50,13 +50,26 @@ Most jobs cost **credits**, and the exact price is shown on the **Dream** button
 
 ## Chaining
 
-A finished result is rarely the final step. From any result, open **Send result to** to feed it straight into another mode: edit a viewport render, upscale it for delivery, enhance the people in it, animate it, or turn an object into a 3D model.
+A finished result is rarely the final step. From any result, open **Send result to** to feed it straight into another job type: edit a viewport render, upscale it for delivery, enhance the people in it, animate it, or turn an object into a 3D model.
 
 <Frame caption="A common chain: viewport to Edit Image, then Creative Upscaler, then Animate Image">
   <img src="/images/project-dream/pd_concepts_chain.webp" alt="Four frames: a clay 3ds Max viewport, its Edit Image result, a 4x upscaled close-up, and a video frame with a play button" />
 </Frame>
 
-When you run the same sequence on shot after shot, build it once as a [Flow Graph](/project-dream/workflows/flow-graph) so you can run the whole chain in one click. When you want to lay out options side by side and iterate visually with teammates, work on a [Canvas](/project-dream/workflows/canvas).
+## Workspaces
+
+The same six concepts apply across four **workspaces** in the header, each suited to a different way of working:
+
+<Frame caption="The four workspaces: Classic, Flow Graph, Canvas and Darkroom">
+  <img src="/images/project-dream/pd_workspaces.webp" alt="Four Project Dream screens: Classic with the composer and job feed, Flow Graph with connected nodes, Canvas with images, a sticky note and text on a board, and Darkroom with versions, a selected layer and the layers panel" />
+</Frame>
+
+| Workspace | When to use it |
+|---|---|
+| [Classic](/project-dream/getting-started/interface) | Run a single job from the composer and review its results in the feed. |
+| [Flow Graph](/project-dream/workspaces/flow-graph) | Wire a sequence of job types once and run the whole pipeline across shot after shot. |
+| [Canvas](/project-dream/workspaces/canvas) | Lay out renders and references side by side and iterate live with teammates. |
+| [Darkroom](/project-dream/workspaces/darkroom) | Refine one image region by region with edits as layers and a branching version tree. |
 
 ## Next steps
 

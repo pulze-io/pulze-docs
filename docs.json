@@ -240,14 +240,14 @@
             ]
           },
           {
-            "group": "Modes",
+            "group": "Job types",
             "pages": [
-              "project-dream/modes/text-and-image-to-image",
-              "project-dream/modes/edit-image",
-              "project-dream/modes/creative-upscaler",
-              "project-dream/modes/character-enhancer",
-              "project-dream/modes/video",
-              "project-dream/modes/3d-and-audio"
+              "project-dream/job-types/text-and-image-to-image",
+              "project-dream/job-types/edit-image",
+              "project-dream/job-types/creative-upscaler",
+              "project-dream/job-types/character-enhancer",
+              "project-dream/job-types/video",
+              "project-dream/job-types/3d-and-audio"
             ]
           },
           {
@@ -255,15 +255,17 @@
             "pages": [
               "project-dream/results/results",
               "project-dream/results/prompts",
+              "project-dream/results/asset-library",
               "project-dream/results/projects",
               "project-dream/results/showcase"
             ]
           },
           {
-            "group": "Workflows",
+            "group": "Workspaces",
             "pages": [
-              "project-dream/workflows/flow-graph",
-              "project-dream/workflows/canvas"
+              "project-dream/workspaces/flow-graph",
+              "project-dream/workspaces/canvas",
+              "project-dream/workspaces/darkroom"
             ]
           },
           {

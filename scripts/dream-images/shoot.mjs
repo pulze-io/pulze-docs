@@ -23,6 +23,18 @@ const settle = (page) => page.evaluate(() => document.activeElement?.blur?.()).t
 
 const APP = [
     { name: 'app-edit', note: 'Classic view, Edit Image day-to-night', viewport: { width: 1424, height: 1044 }, query: { edit: 'night', seed: '4' } },
+    {
+        name: 'app-classic',
+        note: 'Classic view for the workspaces overview, with the model picked by hand so its name shows',
+        viewport: { width: 1424, height: 890 },
+        query: { edit: 'night', seed: '4' },
+        act: async (page) => {
+            await page.locator('.modelTrigger').first().click()
+            await page.locator('button:visible', { hasText: 'Google Nano Banana 3' }).first().click()
+            await page.mouse.move(700, 1035)
+            await settle(page)
+        }
+    },
     { name: 'app-home', note: 'Home page', viewport: { width: 1424, height: 1044 }, query: { page: 'home' } },
     {
         name: 'app-model-picker',

@@ -4,7 +4,7 @@ description: "Modify an existing image with plain instructions, steered by refer
 keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Nano Banana 2', 'Project Dream']
 ---
 
-**Edit Image** changes an existing image according to a plain instruction, such as *"Make it winter"*, *"Add a tree in the foreground"*, or *"Turn this viewport into a photorealistic render, keep the architecture exactly the same."* It is the primary mode for turning work-in-progress viewports into finished visuals and iterating on renders without re-rendering the scene.
+**Edit Image** changes an existing image according to a plain instruction, such as *"Make it winter"*, *"Add a tree in the foreground"*, or *"Turn this viewport into a photorealistic render, keep the architecture exactly the same."* It is the primary job type for turning work-in-progress viewports into finished visuals and iterating on renders without re-rendering the scene.
 
 <Frame caption="One render taken through three instructions in Edit Image">
   <img src="/images/project-dream/pd_edit_examples.webp" alt="A forest house render and three Edit Image results: a snowy winter evening, night with warm interior lights, and a family on the terrace" />
@@ -12,9 +12,9 @@ keywords: ['Edit Image', 'inpainting', 'image mask', 'Draw and annotate', 'Nano 
 
 ## Inputs
 
-- **Images:** add 1 to 6 images, depending on what the chosen model accepts. The **first image is always the one being edited**; any additional images act as references (for example, *"put this chair into the living room"*). Drag thumbnails to change their order.
+- **Images:** add 1 to 6 images, depending on what the chosen model accepts. The **first image is always the one being edited**; any additional images act as references (for example, *"put this chair into the living room"*). Drag thumbnails to change their order, or press **Asset library** to add a ready-made material, reference or character. See [Asset library](/project-dream/results/asset-library).
 - **Prompt:** write an instruction of at least 7 characters. Short, direct instructions that name both the change and what must remain untouched work best.
-- **Describe input image:** generates a starting description directly from your input image so you do not have to write one from scratch.
+- **Prompt helpers:** **Describe image** drafts a prompt from your input image, the **Prompt Builder** writes one from a short request, and **Color palette** applies the colors of another image. See [Prompts](/project-dream/results/prompts#built-in-prompt-helpers).
 
 ## Settings
 
@@ -62,6 +62,10 @@ When an instruction needs spatial precision, **Draw and annotate** lets you sket
 <Frame caption="Draw and annotate: the labelled box on the input and the resulting edit">
   <img src="/images/project-dream/pd_edit_draw_annotate.webp" alt="Left: a hotel lobby with a red box at the reception labelled 'woman in a camel coat'. Right: the result with a woman in a camel coat standing in that spot" />
 </Frame>
+
+<Tip>
+When an image needs several local changes, use [Darkroom](/project-dream/workspaces/darkroom) instead: each edit stays on its own layer so you can hide, mask or rerun it independently.
+</Tip>
 
 ## Cost
 

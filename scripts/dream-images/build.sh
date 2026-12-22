@@ -2,14 +2,20 @@
 # Renders the Project Dream docs images into images/project-dream/.
 # Raw UI shots (shots/, not committed) come from the pulze-dream screenshot harness first:
 #   (cd $DREAM_REPO/packages/frontend && node <this dir>/shoot.mjs)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-darkroom.mjs --only selected-layer,region-prompt,preview,assistant --themes dark --out <this dir>/shots/darkroom)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-graph.mjs --only overview --themes dark --out <this dir>/shots/workspaces/graph)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-canvas.mjs --only board --themes dark --out <this dir>/shots/workspaces/canvas)
 #   (cd $DREAM_REPO/packages/frontend && node harness/shoot-mobile.mjs --only feed,composer --themes dark --out <this dir>/shots/mobile)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-composer.mjs --only builder-result,palette --themes dark --out <this dir>/shots/composer-tools)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-materials.mjs --only selected,generate-done --themes dark --out <this dir>/shots/materials)
+#   (cd $DREAM_REPO/packages/frontend && node harness/shoot-references.mjs --only selected,save-chooser --themes dark --out <this dir>/shots/references)
 set -euo pipefail
 cd "$(dirname "$0")"
 : "${DREAM_REPO:?set DREAM_REPO to your pulze-dream checkout}"
 O=../../images/project-dream
 # the composer's Input image block, cut from the 4x composer shot (source px)
 node "$DREAM_REPO/.claude/skills/marketing-update/scripts/crop.mjs" shots/composer-connections.dark.png shots/composer-input-crop.png 60 2630 1440 690
-f() { node render.mjs frame "shots/$1" "$O/$2.webp" "$3" ${4:-}; }
+f() { node render.mjs frame "shots/$1" "$O/$2.webp" "$3" "${@:4}"; }
 h() { node render.mjs html "src/$1.html" "$O/pd_$1.webp" "$2"; }
 
 f app-home.dark.png          pd_ui_home               1424x1044
@@ -26,7 +32,7 @@ h quickstart_before_after 1424x700
 c() { node "$DREAM_REPO/.claude/skills/marketing-update/scripts/crop.mjs" "shots/$1" "shots/$2" $3 $4 $5 $6 >/dev/null; }
 c jobcard/improve.dark.png     prompt-review-crop.png 384 38 1792 806
 c jobcard/completed.dark.png   jobcard-crop.png       384 38 1792 1152
-c composer-instruct-prompt.dark.png prompt-crop.png   0 1760 1568 1030
+c composer-instruct-prompt.dark.png prompt-crop.png   0 2160 1568 1080
 c composer-i2i.dark.png        i2i-presets-crop.png   0 4050 1568 830
 c composer-i2i-mood.dark.png   i2i-mood-crop.png      0 5000 1568 820
 c composer-t2i.dark.png        t2i-crop.png           0 0 1568 3113
@@ -81,3 +87,31 @@ h ps_selection_result    1424x600
 h results_job_card       1424x900
 h prompts_block          1424x700
 h plugins_grab_flow      1424x800
+
+# ---- Darkroom ----
+c darkroom/region-prompt.dark.png darkroom-region-crop.png    860 540 1340 900
+c darkroom/preview.dark.png       darkroom-proposals-crop.png 0 0 2240 1720
+c darkroom/assistant.dark.png     darkroom-assistant-crop.png 1530 17 696 888
+f darkroom/selected-layer.dark.png    pd_darkroom_overview  1424x1044
+f darkroom-region-crop.png            pd_darkroom_region    1424x900
+f darkroom-proposals-crop.png         pd_darkroom_proposals 1424x1044
+f darkroom-assistant-crop.png         pd_darkroom_assistant 1424x900
+
+# ---- Workspaces overview ----
+c workspaces/graph/overview.dark.png workspaces/graph-crop.png  529 132 2128 1330
+c workspaces/canvas/board.dark.png   workspaces/canvas-crop.png 33 740 1628 1018
+h workspaces 1424x1100
+
+# ---- Prompt Builder, Color palette, Asset library ----
+c composer-tools/builder-result.dark.png prompt-builder-crop.png 610 220 1340 1360
+c composer-tools/palette.dark.png        color-palette-crop.png  706 292 1148 1216
+c materials/selected.dark.png            library-materials-crop.png  82 82 2396 1636
+c references/selected.dark.png           library-references-crop.png 82 82 2396 1636
+c materials/generate-done.dark.png       library-generate-crop.png   258 180 2044 1440
+c references/save-chooser.dark.png       library-save-crop.png       610 560 1340 684
+f prompt-builder-crop.png     pd_prompt_builder           1424x1044 --inset 0.6
+f color-palette-crop.png      pd_color_palette            1424x1044 --inset 0.6
+f library-materials-crop.png  pd_asset_library_materials  1424x1044
+f library-references-crop.png pd_asset_library_references 1424x1044
+f library-generate-crop.png   pd_asset_library_generate   1424x1044
+f library-save-crop.png       pd_asset_library_save       1424x700 --inset 0.6
